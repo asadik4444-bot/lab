@@ -5,6 +5,8 @@
 (function () {
   'use strict';
   const L = window.Lab, M = window.DetailedMath, el = L.el, sv = L.sv, finite = M.finite;
+  // The valid range of each slider. A scale never passes it (CompanyInputs.SLIDERS).
+  const LIMIT = window.CompanyInputs.SLIDERS, inside = (range, limit) => [Math.max(limit.min, range[0]), Math.min(limit.max, range[1])];
   const perShare = v => !finite(v) ? '—' : '$' + (Math.abs(v) >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(2));
   const pct = percent => L.pct(percent / 100, 1);
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -59,13 +61,19 @@
     const placeholder = button('', () => ctx.editAssumptions(ctx.assumed[0])), reset = button('Reset', () => ctx.reset());
     const links = el('div', {class: 'vs-links'}, [button('See how the value is built', () => ctx.showStep('business')),
       button('All inputs and sources', () => ctx.editAssumptions(), {'data-open-assumptions': 'simple'}), placeholder, reset]);
-    let ctx = null, intro = !L.reduced, hover = -1, domain = null, geometry = null, tall = 0, fitted = '';
+    let ctx = null, intro = !L.reduced, hover = -1, domain = null, rateRange = null, geometry = null, tall = 0, fitted = '';
+    /* held: a pointer is down on a slider. The scales do not change while a pointer is down (a slider or the end of the
+       line): a scale that changes under the pointer moves the value. A change that waited is made when it comes up. */
+    let held = false;
+    const release = () => { if (!held) return; held = false; if (ctx && host.offsetParent) update(ctx); };
+    window.addEventListener('pointerup', release, true); window.addEventListener('pointercancel', release, true);
 
     /* One slider: its name, its value, what the last years gave (a band) and what the price needs (a brass mark). */
     function lever(spec) {
       const input = el('input', {class: 'vs-range', type: 'range', step: .1, 'aria-label': spec.label});
       const value = el('output', {class: 'vs-value'}), band = el('i', {class: 'vs-band', hidden: true}), need = el('i', {class: 'vs-need', hidden: true}), note = el('p', {class: 'vs-note'});
       const node = el('div', {class: 'vs-lever'}, [el('span', {class: 'vs-name'}, spec.name), value, el('div', {class: 'vs-track'}, [band, input, need]), note]);
+      input.addEventListener('pointerdown', () => { held = true; });
       input.addEventListener('input', () => spec.set(Number(input.value)));
       return {node, show(v, o) {
         input.min = String(o.min); input.max = String(o.max); input.value = String(v); input.disabled = !!o.disabled;
@@ -240,25 +248,40 @@
           searched ? 'No growth rate from −50% to 100% gives the price of ' : 'The model cannot solve the growth for the price of ', strong(perShare(price), true), '.']));
       /* The ranges of the growth and margin sliders. The first range holds the range of the last years, when that
          range is moderate (growth −30% to 60%, margin −40% to 80%); a wider past range leaves the scale.
-         A range grows when a value of the model leaves it, and it does not shrink, so a slider stays steady. */
+         Every range stays inside the valid limits of its slider (growth −50% to 100%, margin above 0 to 100%).
+         A range grows only to hold a value of the model that lies outside it: a value from the inputs, another view
+         or a saved draft. A slider gives values inside its own range, so it never widens its own scale. The range
+         does not shrink, and it does not change while a pointer is down, so a slider stays steady. */
       const up = (v, s) => Math.ceil(v / s) * s, down = (v, s) => Math.floor(v / s) * s, g = ctx.p.growth * 100, m = ctx.p.targetMargin * 100;
+      // The model value as the slider shows it. 0.7 × 100 is 70.00000000000001 in floating point; that must not open a new step.
+      const gShown = round(g, .1), mShown = round(m, .1), frozen = held || !!plot.dataset.pulling;
       const span = list => list.length >= 2 ? [Math.min(...list), Math.max(...list)] : null, off = ctx.annual;
       const past = {growth: span(h.growths), margin: span(h.margins)};
       const first = (range, band, low, high, s) => band ? [Math.min(range[0], Math.max(low, down(band[0], s))), Math.max(range[1], Math.min(high, up(band[1], s)))] : range;
-      domain = domain || {growth: first([-5, 40], past.growth, -30, 60, 5), margin: first([0, 60], past.margin, -40, 80, 10)};
-      // The range also holds the growth that the price needs, with a little room, so that its brass mark is on the track.
-      domain.growth = [Math.min(domain.growth[0], down(Math.min(g, needs == null ? g : Math.max(needs - 4, -50)), 5)), Math.max(domain.growth[1], up(Math.max(g, needs == null ? g : Math.min(needs + 4, 100)), 5))];
-      domain.margin = [Math.min(domain.margin[0], down(m, 10)), Math.max(domain.margin[1], up(m + 5, 10))];
+      domain = domain || {growth: inside(first([-5, 40], past.growth, -30, 60, 5), LIMIT.growth), margin: inside(first([0, 60], past.margin, -40, 80, 10), LIMIT.targetMargin)};
+      if (!frozen) {
+        // The range also holds the growth that the price needs, with a little room, so that its brass mark is on the track.
+        domain.growth = inside([Math.min(domain.growth[0], down(Math.min(gShown, needs == null ? gShown : Math.max(needs - 4, -50)), 5)),
+          Math.max(domain.growth[1], up(Math.max(gShown, needs == null ? gShown : Math.min(needs + 4, 100)), 5))], LIMIT.growth);
+        domain.margin = inside([Math.min(domain.margin[0], down(mShown, 10)), Math.max(domain.margin[1], up(mShown, 10))], LIMIT.targetMargin);
+      }
       // What the price needs is true while the other two sliders stay: the key line under the sliders says so.
       // When the growth search did not run, the note gives the reason of the model.
       const notRun = !off && ctx.implied && !ctx.implied.ok && !searched ? ctx.implied.reason || '' : '';
-      const growthShown = growth.show(round(g, .1), {min: domain.growth[0], max: domain.growth[1], need: needs, band: past.growth, disabled: off,
+      const growthShown = growth.show(gShown, {min: domain.growth[0], max: domain.growth[1], need: needs, band: past.growth, disabled: off,
         note: off ? 'The ten annual inputs are active. Change them in the inputs.' : 'For five years, then it fades. ' + (needs == null ? notRun : 'The price needs ' + pct(needs) + '.')});
-      const marginShown = margin.show(round(m, .1), {min: domain.margin[0], max: domain.margin[1], band: past.margin, disabled: off,
+      const marginShown = margin.show(mShown, {min: domain.margin[0], max: domain.margin[1], band: past.margin, disabled: off,
         note: off ? 'The ten annual inputs are active.' : h.margins.length ? 'Last year it was ' + pct(h.margins[h.margins.length - 1]) + '.' : 'The share of sales left as operating profit.'});
-      // The rate slider covers a beta from 0 to 3, and the rate of the model when that rate lies outside. Its range follows the model.
+      /* The rate slider covers a beta from 0 to 3 (the limits of the beta slider), and the rate of the model when that
+         rate lies outside. Its range follows the model between two moves, not while a pointer is down. It starts one
+         step above terminal growth: the model needs a rate above terminal growth, so its left end gives a value. */
       const now = round(ctx.p.rate * 100, .1);
-      const rateShown = rate.show(now, {min: Math.min(Math.ceil(rateAt(0) * 10) / 10, now), max: Math.max(Math.floor(rateAt(3) * 10) / 10, now), need: impliedRate,
+      if (!frozen || !rateRange) {
+        const above = round(Math.floor(ctx.p.terminalGrowth * 1000) / 10 + .1, .1);
+        const low = Math.max(Math.ceil(rateAt(LIMIT.beta.min) * 10) / 10, above), high = Math.floor(rateAt(LIMIT.beta.max) * 10) / 10;
+        rateRange = [Math.max(above, Math.min(low, now)), Math.max(high, now, low)];
+      }
+      const rateShown = rate.show(now, {min: rateRange[0], max: rateRange[1], need: impliedRate,
         note: 'Each year. ' + (impliedRate == null ? '' : 'The price needs ' + pct(impliedRate) + '.')});
       // The key line. A band that leaves its scale is not the whole range, so the key then gives that range in figures.
       const beyond = [[growthShown.cut, 'growth', past.growth], [marginShown.cut, 'margin', past.margin]].filter(x => x[0]).map(x => x[1] + ' ' + pct(x[2][0]) + ' to ' + pct(x[2][1]));

@@ -14,12 +14,22 @@
   var MIN_FOR_MEDIAN = 3;
   /* figures that do not apply to banks and insurers (as on the company page) */
   var FIN_NC = { opMargin: 1, fcf: 1, fcfMargin: 1, capexToRevenue: 1, ebitdaMargin: 1, netDebt: 1, leverage: 1 };
-  var MEDIAN_KEYS = ['revenue', 'growth', 'ebitdaMargin', 'fcfMargin', 'leverage'];
+  /* the More columns have medians too (operating margin, free cash flow, capex / revenue), on both bases (code gate, 28 Nov 2026) */
+  var MEDIAN_KEYS = ['revenue', 'growth', 'ebitdaMargin', 'fcfMargin', 'leverage', 'opMargin', 'fcf', 'capexToRevenue'];
+  /* U-LATEST (28 Nov 2026): the same columns on the last-twelve-months basis; net debt / EBITDA stays at the fiscal year end */
+  var LTM_MEDIAN_KEYS = ['ltmRevenue', 'qGrowth', 'ltmEbitdaMargin', 'ltmFcfMargin', 'leverage', 'ltmOpMargin', 'ltmFcf', 'ltmCapexToRevenue'];
   var LABELS = {
     revenue: 'Revenue', growth: 'Revenue growth', ebitdaMargin: 'EBITDA margin', fcfMargin: 'FCF margin',
     netDebt: 'Net debt', leverage: 'Net debt / EBITDA', opMargin: 'Operating margin', fcf: 'Free cash flow',
-    capexToRevenue: 'Capex / revenue', float: 'Public float', shares: 'Shares'
+    capexToRevenue: 'Capex / revenue', float: 'Public float', shares: 'Shares',
+    ltmRevenue: 'Revenue, last twelve months', qGrowth: 'Revenue growth, newest quarter',
+    ltmEbitdaMargin: 'EBITDA margin, last twelve months', ltmFcfMargin: 'FCF margin, last twelve months',
+    ltmOpMargin: 'Operating margin, last twelve months', ltmNetIncome: 'Net income, last twelve months',
+    ltmFcf: 'Free cash flow, last twelve months', ltmCapexToRevenue: 'Capex / revenue, last twelve months'
   };
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  /* "2026-08-26" in words for the page ("26 Aug 2026"); the CSV keeps ISO dates */
+  function dmy(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? (+m[3]) + ' ' + MON[+m[2] - 1] + ' ' + m[1] : (s || ''); }
 
   function isNum(v) { return typeof v === 'number' && isFinite(v); }
   /* the reason of an approximate value, without a leading "approximate:" (the data often starts with it) */
@@ -34,6 +44,31 @@
     var byId = {};
     ((sectors && sectors.sectors) || []).forEach(function (s) { byId[s.id] = s; });
     return { byId: byId, map: (sectors && sectors.companies) || {} };
+  }
+
+  /* the newest report behind the last-twelve-months figures: basis, quarter, window, and a newer report not in the data yet */
+  function latestOf(c) {
+    var b = c && c.latest;
+    if (!b) return { basis: null, label: null, display: null, end: null, start: null, newer: null };
+    var q = b.quarter, p = b.period || {}, head = q ? (q.fp && q.fy ? q.fp + ' FY' + q.fy + ' ' : '') + q.form + ' filed ' : null;
+    return { basis: b.basis, end: p.end || null, start: p.start || null, newer: b.newer_filing || null,
+      label: q ? head + q.filed : 'fiscal year (no 10-Q since the 10-K)',
+      display: q ? head + dmy(q.filed) : 'fiscal year (no 10-Q since the 10-K)' };
+  }
+  function ltm(c, key, fin) {
+    if (fin) return fig(null, NC);
+    var b = c && c.latest;
+    if (!b) return fig(null, 'no last-twelve-months data in this build');
+    var m = b.metrics && b.metrics[key];
+    if (!m) return fig(null, 'not computed');
+    if (m.not_comparable) return fig(null, NC);
+    return fig(m.value, m.reason, m.partial);
+  }
+  function quarterGrowth(c) {
+    var b = c && c.latest;
+    if (!b) return fig(null, 'no last-twelve-months data in this build');
+    var q = b.quarter_revenue || {};
+    return fig(q.growth, q.reason || (b.basis === '10-K' ? b.reason : null));
   }
 
   function rows(markets, room, sectors) {
@@ -68,6 +103,10 @@
         fcfMargin: filed('fcfMargin', 'fcf_margin'),
         netDebt: valued('netDebt', nd, nd.value),
         leverage: valued('leverage', lev, lev.value),
+        latest: latestOf(c),
+        ltmRevenue: ltm(c, 'revenue', false), ltmEbitdaMargin: ltm(c, 'ebitda_margin', fin), ltmFcfMargin: ltm(c, 'fcf_margin', fin),
+        ltmOpMargin: ltm(c, 'operating_margin', fin), ltmNetIncome: ltm(c, 'net_income', false), qGrowth: quarterGrowth(c),
+        ltmFcf: ltm(c, 'fcf', fin), ltmCapexToRevenue: ltm(c, 'capex_to_revenue', fin),
         opMargin: filed('opMargin', 'operating_margin'),
         fcf: filed('fcf', 'fcf'),
         capexToRevenue: filed('capexToRevenue', 'capex_to_revenue'),
@@ -110,34 +149,56 @@
   /* the notes of one row, in words: missing and approximate figures, and the data-quality flags */
   function notes(r, badgeWords) {
     var out = [];
-    ['revenue', 'growth', 'ebitdaMargin', 'fcfMargin', 'netDebt', 'leverage', 'opMargin', 'fcf', 'capexToRevenue'].forEach(function (k) {
+    ['revenue', 'growth', 'ebitdaMargin', 'fcfMargin', 'netDebt', 'leverage', 'opMargin', 'fcf', 'capexToRevenue',
+      'ltmRevenue', 'qGrowth', 'ltmEbitdaMargin', 'ltmFcfMargin', 'ltmNetIncome', 'ltmOpMargin', 'ltmFcf', 'ltmCapexToRevenue'].forEach(function (k) {
       var x = r[k];
+      if (/^(ltm|qGrowth)/.test(k) && !r.latest.basis) return;   /* an older build: one note below, not five */
       if (x.v == null) out.push(LABELS[k] + ': ' + x.why);
       else if (x.approx) out.push(LABELS[k] + ': approximate (' + approxWhy(x.approx) + ')');
     });
     r.badges.forEach(function (b) { out.push((badgeWords && badgeWords[b]) || b); });
     if (r.tickerManual) out.push('Ticker added manually');
     if (!r.sector) out.push('Sector: not grouped yet');
+    if (!r.latest.basis) out.push('Last twelve months: not in this build');
+    if (r.latest.newer) out.push('A newer ' + r.latest.newer.form + ' (filed ' + r.latest.newer.filed + ') is not in the data yet');
     return out;
   }
 
   /* CSV columns: units in the header, ratios as fractions, money in US dollars; empty cell = see Notes */
   function round(v, d) { return isNum(v) ? Math.round(v * Math.pow(10, d)) / Math.pow(10, d) : null; }
-  var CSV = [
+  var COMMON = [
     ['Rank by public float', function (r) { return r.rank; }],
     ['Ticker', function (r) { return r.ticker; }],
     ['Company', function (r, o) { return o.name ? o.name(r.name) : r.name; }],
-    ['Sector (our grouping)', function (r) { return r.sectorName; }],
+    ['Sector (our grouping)', function (r) { return r.sectorName; }]
+  ];
+  var FY_COLS = [
     ['Fiscal year end', function (r) { return r.fyEnd; }],
-    ['Revenue (USD)', function (r) { return r.revenue.v; }],
-    ['Revenue growth (fraction)', function (r) { return round(r.growth.v, 6); }],
-    ['EBITDA margin (fraction)', function (r) { return round(r.ebitdaMargin.v, 6); }],
-    ['FCF margin (fraction)', function (r) { return round(r.fcfMargin.v, 6); }],
-    ['Net debt (USD)', function (r) { return r.netDebt.v; }],
-    ['Net debt / EBITDA (x)', function (r) { return round(r.leverage.v, 4); }],
-    ['Operating margin (fraction)', function (r) { return round(r.opMargin.v, 6); }],
-    ['Free cash flow (USD)', function (r) { return r.fcf.v; }],
-    ['Capex / revenue (fraction)', function (r) { return round(r.capexToRevenue.v, 6); }],
+    ['FY revenue (USD)', function (r) { return r.revenue.v; }],
+    ['FY revenue growth (fraction)', function (r) { return round(r.growth.v, 6); }],
+    ['FY EBITDA margin (fraction)', function (r) { return round(r.ebitdaMargin.v, 6); }],
+    ['FY FCF margin (fraction)', function (r) { return round(r.fcfMargin.v, 6); }],
+    ['FY operating margin (fraction)', function (r) { return round(r.opMargin.v, 6); }],
+    ['FY free cash flow (USD)', function (r) { return r.fcf.v; }],
+    ['FY capex / revenue (fraction)', function (r) { return round(r.capexToRevenue.v, 6); }],
+    ['Net debt at FY end (USD)', function (r) { return r.netDebt.v; }],
+    ['Net debt / EBITDA at FY end (x)', function (r) { return round(r.leverage.v, 4); }]
+  ];
+  var LTM_COLS = [
+    ['Latest report', function (r) { return r.latest.label; }],
+    ['LTM start', function (r) { return r.latest.start; }],
+    ['LTM end', function (r) { return r.latest.end; }],
+    ['LTM revenue (USD)', function (r) { return r.ltmRevenue.v; }],
+    ['Newest quarter revenue growth (fraction)', function (r) { return round(r.qGrowth.v, 6); }],
+    ['LTM EBITDA margin (fraction)', function (r) { return round(r.ltmEbitdaMargin.v, 6); }],
+    ['LTM FCF margin (fraction)', function (r) { return round(r.ltmFcfMargin.v, 6); }],
+    ['LTM net income (USD)', function (r) { return r.ltmNetIncome.v; }],
+    ['LTM operating margin (fraction)', function (r) { return round(r.ltmOpMargin.v, 6); }],
+    ['LTM free cash flow (USD)', function (r) { return r.ltmFcf.v; }],
+    ['LTM capex / revenue (fraction)', function (r) { return round(r.ltmCapexToRevenue.v, 6); }],
+    ['Newer report not in the data yet', function (r) { return r.latest.newer ? r.latest.newer.form + ' filed ' + r.latest.newer.filed + ' (period to ' + r.latest.newer.report_date + ')' : null; }]
+  ];
+  var TAIL = [
     ['Public float (USD)', function (r) { return r.float.v; }],
     ['Public float date', function (r) { return r.floatEnd; }],
     ['Shares', function (r) { return r.shares.v; }],
@@ -147,11 +208,14 @@
     ['10-K filing', function (r) { return r.filing; }],
     ['Data as of', function (r, o) { return o.asOf || null; }]
   ];
+  /* o.basis: 'ltm' puts the last-twelve-months columns first, else the fiscal-year columns; both sets are always there,
+     each header names its basis */
   function csvTable(list, o) {
     o = o || {};
-    return { header: CSV.map(function (c) { return c[0]; }), rows: list.map(function (r) { return CSV.map(function (c) { return c[1](r, o); }); }) };
+    var cols = COMMON.concat(o.basis === 'ltm' ? LTM_COLS.concat(FY_COLS) : FY_COLS.concat(LTM_COLS), TAIL);
+    return { header: cols.map(function (c) { return c[0]; }), rows: list.map(function (r) { return cols.map(function (c) { return c[1](r, o); }); }) };
   }
 
-  return { NC: NC, FIN_OUT: FIN_OUT, approxWhy: approxWhy, MIN_FOR_MEDIAN: MIN_FOR_MEDIAN, MEDIAN_KEYS: MEDIAN_KEYS, LABELS: LABELS, rows: rows, median: median,
+  return { NC: NC, FIN_OUT: FIN_OUT, LTM_MEDIAN_KEYS: LTM_MEDIAN_KEYS, approxWhy: approxWhy, MIN_FOR_MEDIAN: MIN_FOR_MEDIAN, MEDIAN_KEYS: MEDIAN_KEYS, LABELS: LABELS, rows: rows, median: median,
     medians: medians, notes: notes, csvTable: csvTable };
 });

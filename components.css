@@ -572,6 +572,8 @@ table{border-collapse:collapse;width:100%}
 .cotable td.sec{color:var(--ink-2);white-space:nowrap}
 .cotable .sec-m{display:none}
 .cotable .approx{color:var(--cash-ink);font-weight:600;margin-right:2px;cursor:help}
+.cotable .basis-fy{display:inline-block;margin-left:6px;padding:0 5px;border:1px solid var(--hair);border-radius:4px;font:600 10px/16px var(--sans);color:var(--ink-3);vertical-align:1px;cursor:help}
+.cotable .lag{margin-left:4px;color:var(--cash-ink);font-weight:700;cursor:help}
 .cotable tfoot td{border-top:1px solid var(--ink);border-bottom:0;background:var(--paper);font-weight:600;padding-top:8px;padding-bottom:8px}
 .cotable tfoot td.nmc .tipt{font:600 14px/20px var(--sans)}
 .cotable tfoot tr{position:static}
@@ -591,7 +593,8 @@ table{border-collapse:collapse;width:100%}
   .cotable .ph-off,.cotable .more-col{display:none!important}
   .cotable td.sec{display:none}
   .cotable .sec-m{display:inline-flex;align-items:center;min-height:44px;margin-left:6px;font-size:13px;line-height:18px;color:var(--ink-3)}
-  .cotable td.r{display:inline-flex;flex-direction:column;width:32%;margin:6px 1% 0 0;vertical-align:top;color:var(--ink)}
+  /* inline-block, not a flex column: the label stays on top, and the value, its approximate mark and the FY tag stay on one line */
+  .cotable td.r{display:inline-block;width:32%;margin:6px 1% 0 0;vertical-align:top;color:var(--ink)}
   .cotable td.r::before{display:block;font-size:12px;line-height:16px}
   .cotable tfoot{display:block}
   .cotable tfoot td{background:none;border-top:0;padding:0}
@@ -607,6 +610,8 @@ table{border-collapse:collapse;width:100%}
   .topbar,.strip,.foot,.skip,.tabs-bar,.menu-btn,#lab-note,.chead .switch,.chead .back,.ctools,#panel-value,#panel-sources,#panel-earnings .charts3,#panel-cash .gl{display:none!important}
   .wrap{max-width:none;padding:0}
   .print-only{display:block;font-size:9.5px;line-height:13px;color:var(--ink-2);margin:0 0 6px}
+  #panel-earnings > .tiles,#panel-earnings > .fy-head{display:none!important}
+  .latest-block .ts .chg{white-space:normal}
   #panel-earnings,#panel-cash{display:block!important;min-height:0!important}
   #panel-earnings[hidden],#panel-cash[hidden]{display:block!important}
   #panels{min-height:0!important}
@@ -624,3 +629,16 @@ table{border-collapse:collapse;width:100%}
 }
 .ctools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
 @media (max-width:620px){.ctools .tool{flex:1 1 auto}}
+
+/* U-LATEST: the last-twelve-months block on the company page */
+.latest-block{margin:18px 0 10px;padding-top:12px;border-top:1px solid var(--hair)}
+.latest-block .box-t a{color:var(--cash-ink);text-decoration:underline;text-underline-offset:2px}
+.latest-block .tiles{margin-top:8px}
+.latest-line{margin:0;color:var(--ink-2);font-size:15px}
+.latest-lag{margin:6px 0 0;color:var(--cash-ink);font-size:14px;font-weight:600}
+@media (max-width:620px){.latest-block .box-t a{display:inline-flex;align-items:center;min-height:44px}}
+/* 28 Nov 2026 test round: the heading over the fiscal-year tiles; the quarter chip wraps inside its tile; the two
+   list markers are buttons that open a note but keep their tag look */
+.fy-head{margin:22px 0 0;padding-top:12px;border-top:1px solid var(--hair);color:var(--ink-2)}
+.latest-block .ts .chg{white-space:normal;max-width:100%}
+.cotable .tipt.basis-fy,.cotable .tipt.lag{text-decoration:none}

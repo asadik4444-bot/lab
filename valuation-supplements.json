@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
  "public": true,
- "as_of": "2026-11-28",
- "built_at": "2026-11-28T15:56:17+00:00",
- "fundamentals_built": "2026-11-28 15:52 UTC",
+ "as_of": "2026-11-29",
+ "built_at": "2026-11-29T12:39:45+00:00",
+ "fundamentals_built": "2026-11-29 12:34 UTC",
  "scope": "Public filing supplements: SEC company facts, the Treasury reference and a dated synthetic-rating table. No market quotes.",
  "spread_table": {
   "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
@@ -66,9 +66,13 @@
     "investments": {
      "value": 100630.0,
      "kind": "assumption",
-     "note": "Disclosed marketable securities, including non-current securities where available. Assumes these assets are non-operating and excludes cash. Review operational restrictions.",
+     "note": "Short-term investments of the filing (20,417m) + non-current marketable securities (80,213m). Assumes these assets are non-operating and excludes cash. Review operational restrictions.",
      "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
-     "date": "2026-09-26"
+     "date": "2026-09-26",
+     "operands": [
+      20417000000,
+      80213000000
+     ]
     }
    }
   },
@@ -387,7 +391,7 @@
     "financeLeases": {
      "value": 0,
      "kind": "derived",
-     "note": "Additional finance leases are zero because the disclosed debt includes them. included in debt (LongTermDebtAndCapitalLeaseObligations)",
+     "note": "Additional finance leases are zero because the disclosed debt includes them. included in debt (LongTermDebtAndCapitalLeaseObligations + LongTermDebtAndCapitalLeaseObligationsCurrent)",
      "source": "https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/",
      "date": "2026-02-01"
     },
@@ -418,6 +422,13 @@
       57510000000,
       138378000000
      ]
+    },
+    "financeLeases": {
+     "value": 0,
+     "kind": "derived",
+     "note": "Additional finance leases are zero because the disclosed debt includes them. included in debt (LongTermDebtAndCapitalLeaseObligations + DebtCurrent); tie-out: DebtCurrent 491000000 = FinanceLeaseLiabilityCurrent 491000000",
+     "source": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/",
+     "date": "2026-09-03"
     },
     "costDebt": {
      "value": 5.34,
@@ -497,7 +508,7 @@
     "financeLeases": {
      "value": 0,
      "kind": "derived",
-     "note": "Additional finance leases are zero because the disclosed debt includes them. included in debt (LongTermDebtAndCapitalLeaseObligations)",
+     "note": "Additional finance leases are zero because the disclosed debt includes them. included in debt (LongTermDebtAndCapitalLeaseObligations + LongTermDebtAndCapitalLeaseObligationsCurrent)",
      "source": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/",
      "date": "2025-12-31"
     },
@@ -520,14 +531,7 @@
     "financeLeases": {
      "value": 0,
      "kind": "derived",
-     "note": "Additional finance leases are zero because the disclosed debt includes them. included in debt (LongTermDebtAndCapitalLeaseObligations)",
-     "source": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/",
-     "date": "2025-12-31"
-    },
-    "investments": {
-     "value": 1934.0,
-     "kind": "assumption",
-     "note": "Disclosed marketable securities, including non-current securities where available. Assumes these assets are non-operating and excludes cash. Review operational restrictions.",
+     "note": "Additional finance leases are zero because the disclosed debt includes them. included in debt (LongTermDebtAndCapitalLeaseObligations + LongTermDebtAndCapitalLeaseObligationsCurrent)",
      "source": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/",
      "date": "2025-12-31"
     },
@@ -590,7 +594,7 @@
     "financeLeases": {
      "value": 0,
      "kind": "derived",
-     "note": "Additional finance leases are zero because the disclosed debt includes them. included in debt (LongTermDebtAndCapitalLeaseObligations)",
+     "note": "Additional finance leases are zero because the disclosed debt includes them. included in debt (LongTermDebtAndCapitalLeaseObligations + LongTermDebtAndCapitalLeaseObligationsCurrent)",
      "source": "https://www.sec.gov/Archives/edgar/data/1413329/000162828026005939/",
      "date": "2025-12-31"
     },
@@ -638,6 +642,13 @@
   "CVX": {
    "ticker": "CVX",
    "fields": {
+    "financeLeases": {
+     "value": 0,
+     "kind": "derived",
+     "note": "Additional finance leases are zero because the disclosed debt includes them. included in debt (LongTermDebtAndCapitalLeaseObligations + ShortTermBorrowings); the current debt line holds the current finance leases (hand-checked)",
+     "source": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/",
+     "date": "2025-12-31"
+    },
     "costDebt": {
      "value": 5.34,
      "kind": "assumption",
@@ -730,6 +741,13 @@
   "T": {
    "ticker": "T",
    "fields": {
+    "financeLeases": {
+     "value": 0,
+     "kind": "derived",
+     "note": "Additional finance leases are zero because the disclosed debt includes them. included in debt (LongTermDebtAndCapitalLeaseObligations + DebtCurrent); tie-out: DebtCurrent 9011000000 = LongTermDebtAndCapitalLeaseObligationsCurrent 9011000000",
+     "source": "https://www.sec.gov/Archives/edgar/data/732717/000073271726000120/",
+     "date": "2025-12-31"
+    },
     "wcRatio": {
      "value": -16.7667,
      "kind": "assumption",
@@ -756,9 +774,13 @@
     "investments": {
      "value": 956.0,
      "kind": "assumption",
-     "note": "Disclosed marketable securities, including non-current securities where available. Assumes these assets are non-operating and excludes cash. Review operational restrictions.",
+     "note": "Short-term investments of the filing (0m) + non-current marketable securities (956m). Assumes these assets are non-operating and excludes cash. Review operational restrictions.",
      "source": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/",
-     "date": "2025-12-31"
+     "date": "2025-12-31",
+     "operands": [
+      0,
+      956000000
+     ]
     },
     "costDebt": {
      "value": 5.34,
@@ -779,7 +801,7 @@
     "financeLeases": {
      "value": 0,
      "kind": "derived",
-     "note": "Additional finance leases are zero because the disclosed debt includes them. included in debt (LongTermDebtAndCapitalLeaseObligations)",
+     "note": "Additional finance leases are zero because the disclosed debt includes them. included in debt (LongTermDebtAndCapitalLeaseObligations + LongTermDebtAndCapitalLeaseObligationsCurrent)",
      "source": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/",
      "date": "2025-12-31"
     },
@@ -802,9 +824,13 @@
     "investments": {
      "value": 5666.1,
      "kind": "assumption",
-     "note": "Disclosed marketable securities, including non-current securities where available. Assumes these assets are non-operating and excludes cash. Review operational restrictions.",
+     "note": "Short-term investments of the filing (2,567m) + non-current marketable securities (3,099m). Assumes these assets are non-operating and excludes cash. Review operational restrictions.",
      "source": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000010/",
-     "date": "2025-12-31"
+     "date": "2025-12-31",
+     "operands": [
+      2566900000,
+      3099200000
+     ]
     }
    }
   },
@@ -929,6 +955,13 @@
   "VZ": {
    "ticker": "VZ",
    "fields": {
+    "financeLeases": {
+     "value": 0,
+     "kind": "derived",
+     "note": "Additional finance leases are zero because the disclosed debt includes them. included in Debt maturing within one year and Long-term debt (filing evidence: Note 6. Leasing Arrangements - supplemental disclosures for the balance sheet related to finance leases)",
+     "source": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/",
+     "date": "2025-12-31"
+    },
     "costDebt": {
      "value": 5.72,
      "kind": "assumption",

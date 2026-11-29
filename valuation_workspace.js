@@ -2,8 +2,9 @@
    Calculation stays in the shared engines. The controller owns the form and the redraw. */
 (function(){
   'use strict';
-  const $=id=>document.getElementById(id),L=window.Lab,el=L.el,M=window.DetailedMath;
-  let profile,fields,draw,storageKey,returnFocus,returnEdit=-1,drawerOpened=false;
+  const $=id=>document.getElementById(id),L=window.Lab,el=L.el,M=window.DetailedMath,N=window.LabNum;
+  // savable: the last redraw found no refused value, so the draft in the form may replace the saved one.
+  let profile,fields,draw,storageKey,returnFocus,returnEdit=-1,drawerOpened=false,savable=false;
   const EDIT='#visual-output [data-edit]';
   const labels={reported:'Filing reference',derived:'From filing data',reference:'Market reference',assumption:'Model assumption',
     provisional:'Assumed · review',missing:'Your input needed'};
@@ -44,7 +45,7 @@
       data.companies.forEach(x=>picker.append(el('option',{value:x.ticker},L.shortName(x.name))));
       picker.value=c?c.ticker:'';picker.disabled=false;
       if(c){fitPicker(picker);if(document.fonts?.ready)document.fonts.ready.then(()=>fitPicker(picker));}
-      picker.addEventListener('change',()=>{save();const url=new URL(location.href);url.searchParams.set('c',picker.value);location.assign(url.href);});
+      picker.addEventListener('change',()=>{if(savable)save();const url=new URL(location.href);url.searchParams.set('c',picker.value);location.assign(url.href);});
       if(!c){loadError('This ticker is not in the company data. Select an available company.');return null;}
       profile=window.CompanyInputs.build(c,data.defaults,new Date().toISOString().slice(0,10),market.companies?.[c.ticker],
         supplements.companies?.[c.ticker]||{ticker:c.ticker,fields:{}},
@@ -120,20 +121,37 @@
     if(ref.source)label.append(el('a',{class:'ws-source',href:ref.source,target:'_blank',rel:'noopener'},
       (ref.date_basis==='retrieved'?'Source checked · ':'Source · ')+((ref.date&&ref.date.length===7?L.month(ref.date):L.date(ref.date))||L.date(profile.period))));
   }
+  /* The draft of this tab. A number field is saved as the number that the model reads ("1,5" as "1.5"); a refused
+     value is left out, so its field keeps the company default on the next load. The format is the one of the
+     earlier page, and the controller saves only after a redraw without a refused value. */
+  const numeric=n=>n.dataset.num!==undefined;
+  const stored=n=>{if(!numeric(n))return n.value;const r=N.check(n.value,N.bounds(n));return r.ok?(r.value==null?'':String(r.value)):n.value.trim()===''?'':null;};
   function save(){
     if(!fields||!storageKey)return;
-    const state={values:Object.fromEntries(Object.entries(fields).map(([k,n])=>[k,n.value])),
-      annual:[...document.querySelectorAll('#annual-inputs input')].map(n=>n.value),
+    const values={};Object.entries(fields).forEach(([k,n])=>{const v=stored(n);if(v!=null)values[k]=v;});
+    const state={values,annual:[...document.querySelectorAll('#annual-inputs input')].map(n=>stored(n)),
       annualOn:$('annual-overrides').checked,tracks:$('terminal-tracks-wacc').checked,eps:$('range-eps-verified').checked,fade:$('capex-fades').checked};
     try{sessionStorage.setItem(storageKey,JSON.stringify(state));}catch(_){/* Storage can be disabled. The live form stays usable. */}
   }
+  // What a field accepts, for the check of a saved draft.
+  const spec=(n,required)=>({num:numeric(n),...N.bounds(n),required:required??n.required,type:n.type});
+  /* A saved draft fills the form only with values that their fields accept. A refused value (an older page saved
+     them: a year-10 margin of 110%, a blank required field, a text that is not a number) is dropped, and its field
+     keeps the company default. It returns true when a draft was used. */
   function restore(){
     try{
-      const s=JSON.parse(sessionStorage.getItem(storageKey)||'null');if(!s||!s.values)return;
-      Object.entries(s.values).forEach(([k,v])=>{if(fields[k]&&typeof v==='string')fields[k].value=v;});
-      if(Array.isArray(s.annual))document.querySelectorAll('#annual-inputs input').forEach((n,i)=>{if(typeof s.annual[i]==='string')n.value=s.annual[i];});
+      const s=JSON.parse(sessionStorage.getItem(storageKey)||'null');if(!s||!s.values||typeof s.values!=='object')return false;
+      const clean=N.cleanDraft(s.values,Object.fromEntries(Object.entries(fields).map(([k,n])=>[k,spec(n)])));
+      Object.entries(clean.values).forEach(([k,v])=>{fields[k].value=v;});
+      if(Array.isArray(s.annual)){
+        const cells=[...document.querySelectorAll('#annual-inputs input')];
+        // The ten annual rows are required once they are switched on, so a blank cell keeps its generated value.
+        const kept=N.cleanDraft(Object.fromEntries(cells.map((n,i)=>[i,s.annual[i]]).filter(([,v])=>v!=null)),Object.fromEntries(cells.map((n,i)=>[i,spec(n,true)]))).values;
+        cells.forEach((n,i)=>{if(i in kept)n.value=kept[i];});
+      }
       $('annual-overrides').checked=s.annualOn===true;$('terminal-tracks-wacc').checked=s.tracks!==false;$('capex-fades').checked=s.fade!==false;$('range-eps-verified').checked=s.eps===true;
-    }catch(_){/* An invalid stored draft does not replace the filing defaults. */}
+      return true;
+    }catch(_){/* An invalid stored draft does not replace the filing defaults. */return false;}
   }
   function setup(allFields,redraw,openField){
     fields=allFields;draw=redraw;
@@ -141,14 +159,19 @@
     $('close-inputs').addEventListener('click',close);
     $('workspace-inputs').addEventListener('cancel',e=>{e.preventDefault();close();});
     $('workspace-reset').addEventListener('click',()=>$('reset-assumptions').click());
-    document.querySelectorAll('[data-quick]').forEach(n=>n.addEventListener('input',()=>{fields[n.dataset.quick].value=n.value;draw();}));
+    // A quick box writes its text into its field. After a valid entry both show the number that the model reads.
+    document.querySelectorAll('[data-quick]').forEach(n=>{
+      n.addEventListener('input',()=>{fields[n.dataset.quick].value=n.value;draw();});
+      n.addEventListener('change',()=>{if(!N.parse(n.value).ok)return;n.value=fields[n.dataset.quick].value=N.show(n.value);if(savable)save();});
+    });
     $('range-eps-verified').nextElementSibling.textContent=profile.epsClassVerified?
       'The SEC cover shows one share count. Diluted EPS and the '+profile.company.ticker+' price use the same share basis. Review this match when you replace the data.':
       'I checked that EPS and the entered price use the same share-class equivalent.';
-    restore();
+    return restore();
   }
-  /* ctx is null while a required input is missing. */
-  function update(ctx,q,mode,changed){
+  /* ctx is null while a required input is missing. canSave: no refused value in the form (a blank start input is not
+     refused), so the draft replaces the saved one. */
+  function update(ctx,q,mode,changed,canSave){
     // The step header: the question of the step, and its answer in one sentence.
     $('workspace-view-title').textContent=questions[mode]?questions[mode](L.shortName(profile.company.name)):'';
     $('step-answer').textContent=ctx&&questions[mode]?window.AnalystVisuals.answer(ctx,mode):'';
@@ -173,7 +196,8 @@
     flag.hidden=!ctx||!assumed.length;flag.dataset.field=assumed[0]||'';
     flag.textContent=assumed.length+' provisional input'+(assumed.length===1?'':'s')+' to review';
     $('workspace-basis').textContent=!ctx?'waiting for inputs':'a share';
-    document.querySelectorAll('[data-quick]').forEach(n=>{if(document.activeElement!==n)n.value=q&&q[n.dataset.quick]!=null?q[n.dataset.quick]:'';});
+    // A quick box that the visitor is not typing in shows the text of its field, also a text that the field refuses.
+    document.querySelectorAll('[data-quick]').forEach(n=>{const f=fields[n.dataset.quick];if(document.activeElement!==n&&f&&n.value!==f.value)n.value=f.value;});
     $('workspace-draft').textContent=changed?changed+' setting'+(changed===1?'':'s')+' changed. Your draft stays in this tab.':'Company defaults. Change any assumption.';
     $('workspace-reset').hidden=!changed;
     Object.entries(fields||{}).forEach(([key,n])=>{
@@ -191,7 +215,8 @@
       const missing=inputs.filter(n=>n.required&&!n.disabled&&n.value.trim()==='').length;
       g.querySelector('.ws-group-count').textContent=inputs.length+' inputs'+(review?' · '+review+' provisional':'')+(missing?' · '+missing+' missing':'');
     });
-    save();
+    savable=!!canSave;
+    if(savable)save();
   }
   return window.CompanyWorkspace={load,open,attach,setup,update,save,bandOrigin};
 })();

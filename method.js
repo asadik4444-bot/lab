@@ -28,7 +28,7 @@
   Promise.all([L.load('status'), L.load('markets'), L.load('macro_room'), L.load('deals_room'), L.load('company_room')]).then(function (r) {
     var ST = L.freshness(r[0]), M = r[1], MA = r[2], DL = r[3], CO = r[4], fs = M.fundamentals_summary;
     L.status();
-    $('m-title').textContent = fs.checks + ' checks ran in the latest build; ' + fs.passed + ' passed.';
+    $('m-title').textContent = L.num(fs.checks) + ' checks ran in the latest build; ' + L.num(fs.passed) + ' passed.';
     var fine = ST.sources.filter(function (s) { return s.state === 'fresh'; }).length;
     $('m-second').textContent = 'The pipeline built these pages on ' + L.stamp(ST.run.built_at) + '. ' + (ST.overdue ? 'The build is overdue. ' : '') + fine + ' of ' + ST.sources.length + ' sources remain within their data-age limits. Check times and observation dates are separate.';
     var tabs = L.tabs({ list: $('tablist'), panels: $('panels'), label: 'Method', tabs: [{ id: 'pipeline', name: 'Pipeline status' }, { id: 'catches', name: 'Data-quality catches' }, { id: 'glossary', name: 'Glossary' }, { id: 'sources', name: 'Sources and licences' }] });
@@ -43,7 +43,17 @@
     p.appendChild(h3('What the company checks cover'));
     var cov = fs.coverage, names = { revenue: 'Revenue', revenue_prior: 'Revenue, prior year', growth_yoy: 'Revenue growth', operating_income: 'Operating income', operating_margin: 'Operating margin', cfo: 'Cash from operations', capex: 'Capital spending', fcf: 'Free cash flow', fcf_margin: 'FCF margin', capex_to_revenue: 'Capex / revenue' };
     p.appendChild(table(['Figure', 'Companies with a value', 'Out of'], Object.keys(cov).map(function (k) { return row([el('th', { scope: 'row' }, names[k] || human(k)), el('td', { 'class': 'r' }, String(cov[k])), el('td', { 'class': 'r' }, String(fs.companies))]); }), [1, 2]));
-    p.appendChild(el('p', { 'class': 'cap' }, fs.checks + ' automated checks, ' + fs.passed + ' passed, over ' + fs.companies + ' companies; ' + fs.financial_companies + ' are banks or insurers, where operating margin and free cash flow do not apply. Fundamentals built ' + fs.built + ' from SEC EDGAR company facts and submissions.'));
+    p.appendChild(el('p', { 'class': 'cap' }, L.num(fs.checks) + ' automated checks, ' + L.num(fs.passed) + ' passed, over ' + fs.companies + ' companies; ' + fs.financial_companies + ' are banks or insurers, where operating margin and free cash flow do not apply. Fundamentals built ' + fs.built + ' from SEC EDGAR company facts and submissions.'));
+    /* U-LATEST: a newer report in the SEC filing list whose facts are not in our data yet fails one check; say which */
+    var lagging = CO.companies.filter(function (co) { return co.latest && co.latest.newer_filing; });
+    if (lagging.length) {
+      p.appendChild(h3('Reports not in our data yet'));
+      p.appendChild(el('p', { 'class': 'cap' }, 'SEC lists a newer report than the facts we hold. The company figures run to the older report, and the companies list marks them with a dot. Each one fails the check "the newest periodic report has its facts in the store".'));
+      p.appendChild(table(['Company', 'Newer report', 'Our figures run to'], lagging.map(function (co) {
+        var nf = co.latest.newer_filing;
+        return row([el('th', { scope: 'row' }, co.ticker), el('td', null, nf.form + ', filed ' + L.date(nf.filed) + ', to ' + L.date(nf.report_date)), el('td', null, L.date((co.latest.period || {}).end || (co.fy || {}).end))]);
+      })));
+    }
     var flagged = CO.companies.filter(function(c){return (c.quality_flags || []).length;});
     if(flagged.length){
       p.appendChild(h3('Valuation input checks to review'));

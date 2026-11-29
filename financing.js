@@ -34,9 +34,11 @@
     if (withWord && w) n.appendChild(el('span', { 'class': 'mw' }, ' ' + w));
     return n;
   }
+  /* a change whose base is not exactly a year (or a month) earlier says so: "vs Sep 2025, 13 months" (28 Nov 2026) */
+  function span(c) { return c && c.exact === false ? (c.days != null && !c.months ? c.days + ' days' : c.months + ' months') : null; }
   function seriesNote(s) {
     var ch = s.change_1y;
-    return { title: s.label, def: s.title + '.', formula: 'change = latest value − value a year earlier' + (s.financing_sign ? '; for this series a lower value means easier financing' : '; shown without a financing meaning'), working: fmtVal(s) + ' in ' + period(s.latest.period) + (ch ? '; ' + fmtChange(ch) + ' against ' + period(ch.from) + (meaning(ch, s.financing_sign) ? ', so ' + meaning(ch, s.financing_sign) : '') : '') + '.', source: s.credit, href: null, more: 'method.html#financing' };
+    return { title: s.label, def: s.title + '.', formula: 'change = latest value − value ' + (span(ch) ? 'in ' + period(ch.from) + ' (' + span(ch) + ' earlier: the value a year earlier is missing)' : 'a year earlier') + (s.financing_sign ? '; for this series a lower value means easier financing' : '; shown without a financing meaning'), working: fmtVal(s) + ' in ' + period(s.latest.period) + (ch ? '; ' + fmtChange(ch) + ' against ' + period(ch.from) + (meaning(ch, s.financing_sign) ? ', so ' + meaning(ch, s.financing_sign) : '') : '') + '.', source: s.credit, href: null, more: 'method.html#financing' };
   }
 
   function headline() {
@@ -56,7 +58,7 @@
     var f = $('figs'); f.textContent = '';
     D.key_figures.forEach(function (id) {
       var s = byId[id]; if (!s) return;
-      f.appendChild(el('div', { 'class': 'fig' }, [el('span', { 'class': 'fl' }, L.tipLabel(s.label, seriesNote(s))), el('span', { 'class': 'fv' }, fmtVal(s)), el('span', { 'class': 'fs' }, s.change_1y ? [chip(s.change_1y, s.financing_sign, true), ' vs ' + period(s.change_1y.from)] : period(s.latest.period))]));
+      f.appendChild(el('div', { 'class': 'fig' }, [el('span', { 'class': 'fl' }, L.tipLabel(s.label, seriesNote(s))), el('span', { 'class': 'fv' }, fmtVal(s)), el('span', { 'class': 'fs' }, s.change_1y ? [chip(s.change_1y, s.financing_sign, true), ' vs ' + period(s.change_1y.from) + (span(s.change_1y) ? ', ' + span(s.change_1y) : '')] : period(s.latest.period))]));
     });
   }
   function mat(id) { var m = /_(\d+[my])$/.exec(id); return m ? m[1] : id; }
@@ -79,7 +81,7 @@
 
   function table(rows, groups) {
     var t = el('table', { 'class': 'cotable stable' });
-    t.appendChild(el('thead', null, el('tr', null, ['Series', 'Latest', 'Period', 'Short change', '1-year change', 'Trend, 2 years'].map(function (h, i) { return el('th', { scope: 'col', 'class': i === 1 || i === 3 || i === 4 ? 'r' : '' }, h); }))));
+    t.appendChild(el('thead', null, el('tr', null, ['Series', 'Latest', 'Period', 'Short change', 'Longer change', 'Trend, 2 years'].map(function (h, i) { return el('th', { scope: 'col', 'class': i === 1 || i === 3 || i === 4 ? 'r' : '' }, h); }))));
     var tb = el('tbody'), cur = null;
     rows.forEach(function (s) {
       if (groups && s.group !== cur) { cur = s.group; tb.appendChild(el('tr', { 'class': 'grp' }, el('th', { colspan: 6, scope: 'colgroup' }, cur))); }
@@ -89,7 +91,7 @@
         el('td', { 'class': 'r', 'data-l': 'Latest' }, el('b', null, fmtVal(s))),
         el('td', { 'data-l': 'Period' }, period(s.latest.period)),
         el('td', { 'class': 'r', 'data-l': 'Short' }, s.change_short ? [chip(s.change_short, s.financing_sign, true), el('span', { 'class': 'muted sm' }, ' ' + s.change_short.label.replace('vs ', ''))] : el('span', { 'class': 'muted' }, 'n/a')),
-        el('td', { 'class': 'r', 'data-l': '1 year' }, s.change_1y ? chip(s.change_1y, s.financing_sign, true) : el('span', { 'class': 'muted' }, 'n/a')),
+        el('td', { 'class': 'r', 'data-l': 'Longer' }, s.change_1y ? (span(s.change_1y) ? [chip(s.change_1y, s.financing_sign, true), el('span', { 'class': 'muted sm' }, ' vs ' + period(s.change_1y.from) + ', ' + span(s.change_1y))] : chip(s.change_1y, s.financing_sign, true)) : el('span', { 'class': 'muted' }, 'n/a')),
         el('td', { 'class': 'tr', 'data-l': '' }, sp)]);
       tb.appendChild(tr);
       if (s.spark && s.spark.length > 1) L.spark(sp, s.spark.map(function (p) { return { label: period(p.period), v: p.value }; }), { name: s.label, h: 30, static: true, fmt: function () { return ''; } });

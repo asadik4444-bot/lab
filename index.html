@@ -34,13 +34,14 @@
     <ul class="leaders" id="leaders" aria-label="Leaders"></ul>
     <div class="ctoolbar">
       <div class="seg" role="group" aria-label="View"><button type="button" aria-pressed="true" data-v="table">Table</button><button type="button" aria-pressed="false" data-v="growth">Growth</button></div>
+      <div class="seg" role="group" aria-label="Basis" id="ct-basis"><button type="button" aria-pressed="true" data-b="ltm" title="Last twelve months, from each company&rsquo;s newest 10-Q" aria-label="Last twelve months">LTM</button><button type="button" aria-pressed="false" data-b="fy" title="Fiscal year, from the newest 10-K" aria-label="Fiscal year">FY</button></div>
       <div class="ct-find"><label class="sr-only" for="q">Search companies</label><input id="q" type="search" placeholder="Search name or ticker" autocomplete="off"><span class="small" id="ct-count"></span></div>
       <div class="ct-tools"><button type="button" class="tool" id="ct-more" aria-pressed="false">More columns</button><button type="button" class="tool" id="ct-csv">Download CSV</button></div>
     </div>
     <div class="ct-sectors" id="ct-sectors"></div>
     <div id="ct-growth" hidden></div>
     <div id="ct-wrap"></div>
-    <p class="cap">n/a: not reported in the 10-K. n/c: not comparable for banks and insurers (margins, free cash flow and debt ratios do not apply). &asymp;: approximate EBITDA (the filing lacks an operating-profit or amortisation line; the company page says which). Net cash: the company holds more cash than debt. Sectors are our own grouping. The CSV holds the rows in view with every column, date and note. Not investment advice.</p>
+    <p class="cap">Last twelve months: the fiscal year plus this year to date minus last year to date, from each company&rsquo;s newest 10-Q (FY: no 10-Q since the annual report; &bull;: a newer report is not in our data yet); growth on this basis is the newest quarter against the same quarter a year earlier. Net debt / EBITDA is at the fiscal year end. n/a: not reported in the filing. n/c: not comparable for banks and insurers (margins, free cash flow and debt ratios do not apply). &asymp;: approximate EBITDA (the filing lacks an operating-profit or amortisation line; the company page says which). Net cash: the company holds more cash than debt. Sectors are our own grouping. The CSV holds the rows in view with every column, date and note. Not investment advice.</p>
     <details class="fold ct-built" id="ct-built"></details>
   </div>
 </main>

@@ -42,7 +42,11 @@
   }
   function priceTxt(v) { return L.num(v, v % 1 ? 2 : 0); }
   function sharesText() { return L.num(S.shares / 1e9, 2) + 'bn'; }
-  function filedOf(c) { var i = c.prior && c.prior.revenue && c.prior.revenue.inputs && c.prior.revenue.inputs[0]; return i && i.filed || null; }
+  /* the filing date of the 10-K that reports the latest fiscal year (hub field fy.filed); the prior year's comparative
+     came from an older 10-K (Google showed "filed 5 Feb 2025" for FY2025), so it is never used (28 Nov 2026) */
+  function filedOf(c) { return c.fy && c.fy.filed || null; }
+  /* a reason inside a sentence: lower-case only a first word that is not an acronym ("EBIT", "10-K" stay) */
+  function lowerFirst(s) { s = String(s == null ? '' : s); return /^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s; }
 
   /* ---------- plain-language definitions for the analyst note ---------- */
   var DEFS = LabGlossary.DEFS;
@@ -51,7 +55,8 @@
   function note(c, key, node, o) {
     o = o || {};
     var d = DEFS[key] || [key, ''], s = { title: d[0], def: d[1], formula: plainFormula(o.formula || (node && node.formula) || null), working: o.working || null, source: o.source || srcText(c), href: o.href === undefined ? hrefOf(node) : o.href, more: 'method.html#' + key };
-    if (node && !L.isNum(node.value)) s.caution = 'Not shown: ' + reasonText(node.reason).toLowerCase() + '.';
+    if (node && !L.isNum(node.value)) s.caution = 'Not shown: ' + lowerFirst(reasonText(node.reason)) + '.';
+    else if (node && node.partial) s.caution = 'Approximate: ' + lowerFirst(reasonText(String(node.partial).replace(/^approximate:\s*/i, ''))) + '.';
     if (o.caution) s.caution = o.caution;
     return s;
   }
@@ -62,7 +67,11 @@
     if (key === 'growth_yoy') return L.usd(val(f.revenue)) + ' / ' + L.usd(val(f.revenue_prior)) + ' − 1 = ' + L.pctS(n);
     if (key === 'operating_margin') return L.usd(val(f.operating_income)) + ' / ' + L.usd(val(f.revenue)) + ' = ' + L.pct(n);
     if (key === 'fcf_margin') return L.usd(val(f.fcf)) + ' / ' + L.usd(val(f.revenue)) + ' = ' + L.pct(n);
-    if (key === 'ebitda') return L.usd(val(f.operating_income)) + ' + ' + L.usd(val(v.da)) + ' = ' + L.usd(n);
+    if (key === 'ebitda') {
+      var ins = (node && node.inputs) || [], sum = ins.reduce(function (s, i) { return s + (L.isNum(i.value) ? i.value : NaN); }, 0);
+      if (ins.length >= 2 && Math.abs(sum - n) <= Math.max(1, Math.abs(n) * 1e-9)) return ins.map(function (i) { return words(i.concept) + ' ' + L.usd(i.value); }).join(' + ') + ' = ' + L.usd(n);
+      return L.isNum(val(f.operating_income)) && L.isNum(val(v.da)) ? L.usd(val(f.operating_income)) + ' + ' + L.usd(val(v.da)) + ' = ' + L.usd(n) : null;
+    }
     if (key === 'fcf') return L.usd(val(f.cfo)) + ' − ' + L.usd(val(f.capex)) + ' = ' + L.usd(n);
     if (key === 'debt') return inputsSum(node);
     if (key === 'ccc') return L.days(val(v.dio)) + ' + ' + L.days(val(v.dso)) + ' − ' + L.days(val(v.dpo)) + ' = ' + L.days(n) + ' days';
@@ -127,7 +136,8 @@
     var rev = F(c, 'revenue'), om = F(c, 'operating_margin'), fcf = F(c, 'fcf'), eb = V(c, 'ebitda'), ni = V(c, 'net_income'), eps = V(c, 'eps_diluted'), nmg = netMargin(c);
     fig('Revenue', nodeNote(c, 'revenue', rev), usdOr(val(rev)), growthChip(c));
     if (kind === 'industrial') {
-      fig('EBITDA', nodeNote(c, 'ebitda', eb), usdOr(val(eb)), L.isNum(c.derived && c.derived.ebitda_margin) ? L.pct(c.derived.ebitda_margin) + ' margin' : why(eb));
+      var ebApprox = !!(eb && eb.partial && L.isNum(val(eb)));
+      fig('EBITDA', nodeNote(c, 'ebitda', eb), L.isNum(val(eb)) ? approxValue(eb, L.usd(val(eb))) : 'n/a', L.isNum(c.derived && c.derived.ebitda_margin) ? (ebApprox ? '≈' : '') + L.pct(c.derived.ebitda_margin) + ' margin' + (ebApprox ? ', approximate' : '') : why(eb));
       fig('Operating margin', nodeNote(c, 'operating_margin', om), L.isNum(val(om)) ? L.pct(val(om)) : 'n/a', L.isNum(val(F(c, 'operating_income'))) ? 'operating income ' + L.usd(val(F(c, 'operating_income'))) : why(F(c, 'operating_income')));
       fig('Free cash flow', nodeNote(c, 'fcf', fcf), usdOr(val(fcf)), L.isNum(val(F(c, 'fcf_margin'))) ? L.pct(val(F(c, 'fcf_margin'))) + ' of revenue' : why(fcf));
       return;
@@ -142,6 +152,104 @@
   /* ---------- tabs (shared component in lab.js) ---------- */
   var TABCTL = null;
   function selectTab(id, push) { S.tab = id; TABCTL.select(id, push); }
+
+  /* ---------- U-LATEST (28 Nov 2026): the last twelve months from the newest 10-Q ---------- */
+  function bn(v) { return Math.abs(v) >= 1e9 ? (v < 0 ? MINUS : '') + '$' + L.num(Math.abs(v) / 1e9, 2) + 'bn' : L.usd(v); }
+  var LTM_DEFS = {
+    revenue: 'Sales over the last twelve months.', ebitda: 'Operating income plus depreciation and amortisation over the last twelve months.',
+    fcf: 'Cash from operations less capital spending over the last twelve months.', net_income: 'Net income over the last twelve months.'
+  };
+  /* tag names in plain words for the working of a note */
+  var CONCEPT_WORDS = { OperatingIncomeLoss: 'operating income', NetCashProvidedByUsedInOperatingActivities: 'cash from operations',
+    Depreciation: 'depreciation', AmortizationOfIntangibleAssets: 'amortisation of intangibles', InterestExpense: 'interest expense' };
+  function words(concept) {
+    if (CONCEPT_WORDS[concept]) return CONCEPT_WORDS[concept];
+    if (/Depreciation/.test(concept)) return 'depreciation and amortisation';
+    if (/PaymentsToAcquire/.test(concept)) return 'capex';
+    if (/BeforeIncomeTaxes/.test(concept)) return 'pre-tax income';
+    if (/Interest/.test(concept)) return 'interest expense';
+    return concept.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
+  }
+  /* a fiscal-year value taken from a later filing that restated it names that filing and the original figure */
+  function restated(a) {
+    var r = a && a.restates;
+    return r && L.isNum(r.value) && a.value !== r.value ? ' (as restated in the ' + a.form + (a.filed ? ' filed ' + L.date(a.filed) : '') + '; the ' + (r.form || '10-K') + ' reported ' + bn(r.value) + ')' : '';
+  }
+  /* every component of a figure with its three inputs: fiscal year + year to date - last year to date, with dates */
+  function legs(ins) {
+    var out = [], i = 0;
+    while (i < ins.length) {
+      var a = ins[i], b = ins[i + 1], c3 = ins[i + 2];
+      if (a && a.role === 'fiscal year' && b && b.role === 'year to date' && c3 && c3.role === "last year's year to date" && b.concept === a.concept && c3.concept === a.concept) {
+        out.push(words(a.concept) + ': fiscal year ' + bn(a.value) + restated(a) + ' + year to date ' + bn(b.value) + ' (' + L.date(b.period_start) + ' to ' + L.date(b.period_end) + ') − last year to date ' + bn(c3.value) + ' (' + L.date(c3.period_start) + ' to ' + L.date(c3.period_end) + ') = ' + bn(a.value + b.value - c3.value));
+        i += 3;
+      } else if (a && a.role === 'fiscal year') { out.push(words(a.concept) + ': fiscal year ' + bn(a.value) + ' (no 10-Q since the annual report)'); i += 1; }
+      else i += 1;
+    }
+    return out;
+  }
+  /* every filing behind a figure, once each, newest last: a restatement in a 10-K/A or 10-Q/A is named too */
+  function sourcesOf(ins) {
+    var seen = {}, out = [];
+    (ins || []).forEach(function (i) { var k = i.form + '|' + i.filing_url; if (!seen[k]) { seen[k] = 1; out.push(i); } });
+    var q = S.co && S.co.latest && S.co.latest.quarter, fy = S.co && S.co.fy;
+    return out.length ? out.map(function (i) {
+      if (q && i.filing_url === q.filing_url) return q.form + ' to ' + L.date(q.end) + ', filed ' + L.date(q.filed);
+      if (i.form === '10-K' && fy && fy.accession && i.filing_url && i.filing_url.indexOf(fy.accession.replace(/-/g, '')) >= 0) return '10-K to ' + L.date(fy.end) + (fy.filed ? ', filed ' + L.date(fy.filed) : '');
+      return i.form + (i.filed ? ' filed ' + L.date(i.filed) : '') + (i.restates ? ' (restated figure)' : '');
+    }).join('; ') + '.' : null;
+  }
+  function ltmNote(c, key, label) {
+    var b = c.latest, m = b.metrics[key] || {}, parts = legs(m.inputs || []);
+    var work = !L.isNum(m.value) ? null : parts.length > 1 ? parts.join('; ') + '. ' + label + ' = ' + plainFormula(m.formula) + ' = ' + bn(m.value) + '.' : parts.length ? parts[0].replace(/^[^:]+: /, '') + '.' : null;
+    var caution = !L.isNum(m.value) ? 'Not shown: ' + lowerFirst(reasonText(m.reason)) + '.' : m.partial ? 'Approximate: ' + lowerFirst(reasonText(m.partial.replace(/^approximate:\s*/i, ''))) + '.' : null;
+    return { title: label + ', last twelve months', def: LTM_DEFS[key] || '', formula: m.formula ? plainFormula(m.formula) : null, working: work,
+      source: sourcesOf(m.inputs) || (b.quarter ? b.quarter.form + ' filed ' + L.date(b.quarter.filed) + ' and the 10-K before it.' : '10-K, fiscal year to ' + L.date(c.fy.end) + '.'),
+      href: b.quarter ? b.quarter.filing_url : ((m.inputs || [])[0] || {}).filing_url || null, caution: caution, more: 'method.html#glossary' };
+  }
+  function lagLine(b, upTo) {
+    return el('p', { 'class': 'latest-lag' }, 'A newer ' + b.newer_filing.form + ' (filed ' + L.date(b.newer_filing.filed) + ', to ' + L.date(b.newer_filing.report_date) + ') is not in our data yet. These figures run to ' + L.date(upTo) + '.');
+  }
+  /* the freshness states of the hub (28 Nov 2026): a report that is due but not in our filing list, and a filing list
+     too old to confirm; a known newer report already has its own line (lagLine) */
+  function freshLines(b, box) {
+    var f = b && b.freshness; if (!f) return;
+    if (f.expected_report && f.expected_report.state === 'due' && !b.newer_filing && f.expected_report.text) box.appendChild(el('p', { 'class': 'latest-lag' }, f.expected_report.text));
+    if (f.filing_list && f.filing_list.state === 'unconfirmed' && f.filing_list.text) box.appendChild(el('p', { 'class': 'latest-lag' }, f.filing_list.text));
+  }
+  function approxValue(m, text) { return m && m.partial ? [el('span', { 'class': 'approx', title: 'Approximate: ' + m.partial.replace(/^approximate:\s*/i, '') }, '≈'), el('span', { 'class': 'sr-only' }, 'approximately '), text] : text; }
+  function renderLatest(c, p) {
+    var b = c.latest; if (!b) return;
+    var box = el('section', { 'class': 'latest-block', 'aria-label': 'Last twelve months' });
+    if (b.basis === '10-K') {
+      box.appendChild(el('p', { 'class': 'latest-line' }, b.newer_filing
+        ? 'Our data has no 10-Q after the annual report (fiscal year to ' + L.date(c.fy.end) + '), so the fiscal-year figures below are the latest we can show.'
+        : 'No 10-Q since the annual report (fiscal year to ' + L.date(c.fy.end) + '): the fiscal-year figures below are the latest twelve months.'));
+      if (b.newer_filing) box.appendChild(lagLine(b, c.fy.end));
+      freshLines(b, box);
+      p.appendChild(box); return;
+    }
+    var q = b.quarter, per = b.period, upTo = per ? per.end : q.end;
+    box.appendChild(el('h3', { 'class': 'box-t' }, ['Last twelve months to ' + L.date(upTo) + ' · ',
+      el('a', { href: q.filing_url, rel: 'noopener' }, (q.fp && q.fy ? q.fp + ' FY' + q.fy + ' ' : '') + q.form + ', filed ' + L.date(q.filed))]));
+    if (b.newer_filing) box.appendChild(lagLine(b, upTo));
+    freshLines(b, box);
+    var M_ = b.metrics, kind = kindOf(c), qr = b.quarter_revenue || {}, tiles = [];
+    function v(k) { return M_[k] && L.isNum(M_[k].value) ? M_[k].value : null; }
+    var qsub = L.isNum(qr.growth) ? L.chg(qr.growth, (q.fp || 'Quarter') + ' ' + L.pctS(qr.growth) + ' y/y') : (qr.reason ? 'newest quarter: ' + lowerFirst(reasonText(qr.reason)) : '');
+    tiles.push(['Revenue', ltmNote(c, 'revenue', 'Revenue'), v('revenue') == null ? 'n/a' : L.usd(v('revenue')), qsub]);
+    if (kind === 'industrial') {
+      var em = M_.ebitda_margin;
+      tiles.push(['EBITDA', ltmNote(c, 'ebitda', 'EBITDA'), v('ebitda') == null ? 'n/a' : approxValue(M_.ebitda, L.usd(v('ebitda'))),
+        v('ebitda_margin') != null ? (em.partial ? '≈' : '') + L.pct(v('ebitda_margin')) + ' margin' + (em.partial ? ', approximate' : '') : reasonText((M_.ebitda || {}).reason)]);
+      tiles.push(['Free cash flow', ltmNote(c, 'fcf', 'Free cash flow'), v('fcf') == null ? 'n/a' : L.usd(v('fcf')), v('fcf_margin') != null ? L.pct(v('fcf_margin')) + ' of revenue' : reasonText((M_.fcf || {}).reason)]);
+    }
+    tiles.push(['Net income', ltmNote(c, 'net_income', 'Net income'), v('net_income') == null ? 'n/a' : L.usd(v('net_income')), v('net_income') != null && v('revenue') ? L.pct(v('net_income') / v('revenue')) + ' net margin' : reasonText((M_.net_income || {}).reason)]);
+    var t = el('div', { 'class': 'tiles t' + Math.min(tiles.length, 4) });
+    tiles.forEach(function (x) { t.appendChild(tile(x[0], x[1], x[2], x[3])); });
+    box.appendChild(t);
+    p.appendChild(box);
+  }
 
   /* ---------- Earnings: what the header does not show ---------- */
   function renderEarnings(c) {
@@ -160,6 +268,8 @@
       head.appendChild(el('p', { 'class': 't-second second' }, [L.tipLabel('Over ' + spanTxt, historyCagrNote(c)), ' (' + fyLabel(c, hy[0]) + '–' + fyLabel(c, hy[hy.length - 1]) + '), revenue ' + (cg.value < 0 ? 'fell ' + L.pct(-cg.value) : 'grew ' + L.pct(cg.value)) + ' a year.']));
     }
     p.appendChild(head);
+    renderLatest(c, p);
+    if (c.latest && c.latest.basis === '10-Q') p.appendChild(el('h3', { 'class': 'box-t fy-head' }, 'Fiscal year ' + fy + ' · to ' + L.date(c.fy.end) + ' · 10-K'));
     var dv = c.derived || {}, tiles = [];
     if (kind === 'industrial') {
       tiles.push(['Operating income', nodeNote(c, 'operating_income', F(c, 'operating_income')), usdOr(opi), L.isNum(om) ? L.pct(om) + ' of revenue' : why(F(c, 'operating_income'))]);
@@ -223,8 +333,8 @@
     p.appendChild(el('div', { 'class': 'table-scroll', style: 'margin-top:20px', tabindex: '0', role: 'region', 'aria-label': 'Earnings, ' + L.word(yrs.length) + ' fiscal years. Scrolls sideways if narrow.' }, tab));
     var stop = c.history && c.history.stop;
     p.appendChild(el('p', { 'class': 'cap' }, useH
-      ? 'USD. ' + L.word(hy.length).replace(/^./, function (s) { return s.toUpperCase(); }) + ' fiscal years back to back, each as last reported in a 10-K, so restated figures replace the originals. Latest year in navy. Change compares the last two years.' + (hy.length < 5 && stop ? ' Earlier years are not shown: ' + reasonText(stop).toLowerCase() + '.' : '') + ' Source: SEC EDGAR 10-K. Not investment advice.'
-      : 'USD. Latest fiscal year in navy, the year before in grey, both from the same 10-K.' + (stop ? ' No longer history: ' + reasonText(stop).toLowerCase() + '.' : '') + ' Source: SEC EDGAR 10-K, fiscal year to ' + L.date(c.fy.end) + '. Not investment advice.'));
+      ? 'USD. ' + L.word(hy.length).replace(/^./, function (s) { return s.toUpperCase(); }) + ' fiscal years back to back, each as last reported in a 10-K, so restated figures replace the originals. Latest year in navy. Change compares the last two years.' + (hy.length < 5 && stop ? ' Earlier years are not shown: ' + lowerFirst(reasonText(stop)) + '.' : '') + ' Source: SEC EDGAR 10-K. Not investment advice.'
+      : 'USD. Latest fiscal year in navy, the year before in grey, both from the same 10-K.' + (stop ? ' No longer history: ' + lowerFirst(reasonText(stop)) + '.' : '') + ' Source: SEC EDGAR 10-K, fiscal year to ' + L.date(c.fy.end) + '. Not investment advice.'));
   }
   /* fiscal-year label for a history year: the company's FY number, offset from the year the period ends */
   function fyLabel(c, y) { var off = c.fy.fy - +String(c.fy.end).slice(0, 4); return 'FY' + (+String(y.end).slice(0, 4) + off); }
@@ -234,7 +344,7 @@
       n.working = fyLabel(c, y) + ' (to ' + L.date(y.end) + '): ' + (L.isNum(v) ? L.usd(v) : 'not reported');
       n.source = '10-K that last reported the fiscal year to ' + L.date(y.end) + '.';
       n.href = y.filing_url || null;
-      n.caution = L.isNum(v) ? null : 'Not shown: ' + reasonText(y.reasons && y.reasons[key]).toLowerCase() + '.';
+      n.caution = L.isNum(v) ? null : 'Not shown: ' + lowerFirst(reasonText(y.reasons && y.reasons[key])) + '.';
       if (key === 'fcf' && L.isNum(v)) n.formula = plainFormula('cfo - capex');
       return n;
     };
@@ -289,6 +399,35 @@
     if (/^No .*(10-K|tags)/i.test(t)) return 'not reported in this 10-K';
     return t.charAt(0).toLowerCase() + t.slice(1);
   }
+  /* the proof behind each part of net debt that has no tagged figure of its own (28 Nov 2026): a tie of the company's own
+     tagged totals, a quoted statement of none, a quoted "not material", a named amount that holds it, a hand-checked rule,
+     or an open gap; quotes are cut to about 120 characters here, the full quote is in the data file */
+  var PART_WORDS = { cash: 'Cash', short_term_investments: 'Short-term investments', noncurrent_debt: 'Long-term debt', current_debt: 'Current debt',
+    short_term_borrowings: 'Short-term borrowings', finance_leases: 'Finance leases', finance_leases_in_debt: 'Finance leases inside debt' };
+  function cut(q) { q = String(q || '').replace(/\s+/g, ' ').trim(); return q.length > 120 ? q.slice(0, 117).replace(/\s\S*$/, '') + '…' : q; }
+  /* "cash, cash equivalents and short term investments 13,872 = cash 10,270 + other short term investments 3,602 ($m)" */
+  function tieText(e) {
+    var t = e.tie; if (!t || !t.total) return e.named_amount || '';
+    var one = function (x) { return words(x.concept) + ' ' + L.num(x.value / 1e6, 0); };
+    return one(t.total) + ' = ' + (t.parts || []).map(one).join(' + ') + ', $m';
+  }
+  function proofLines(ndN) {
+    var parts = ndN && ndN.parts; if (!parts) return [];
+    var out = [];
+    Object.keys(PART_WORDS).forEach(function (k) {
+      var pt = parts[k]; if (!pt) return;
+      var e = pt.evidence, w = PART_WORDS[k];
+      if (e && e.kind === 'no_holdings') out.push(w + ': none. 10-K: “' + cut(e.quote) + '”');
+      else if (e && e.kind === 'immaterial') out.push(w + ': not material, as the company states. 10-K: “' + cut(e.quote) + '”');
+      else if (e && e.kind === 'included_in') out.push(w + ': inside “' + e.named_amount + '”. 10-K: “' + cut(e.quote) + '”');
+      else if (e && e.kind === 'tie_out') out.push(w + ': settled by the company’s own tagged totals (' + tieText(e) + ')');
+      else if (e && e.kind === 'override') out.push(w + ': from “' + e.named_amount + '”, checked by hand against the 10-K');
+      else if (e && e.kind === 'note') out.push(w + ': known gap. ' + lowerFirst(pt.reason || ''));
+      else if (pt.note) out.push(w + ': known gap, not included. ' + lowerFirst(pt.reason || '') + (pt.note.quote ? ' 10-K: “' + cut(pt.note.quote) + '”' : ''));
+      else if (pt.state === 'missing' || pt.state === 'unknown' || pt.state === 'blocked') out.push(w + ': not in the filing data, not added');
+    });
+    return out;
+  }
   function renderCash(c) {
     var p = $('panel-cash'); p.textContent = '';
     var nm = L.shortName(c.name);
@@ -301,22 +440,30 @@
     var k = claims(c), debt = k.debt == null ? null : k.debt + (k.finance_leases || 0), cash = k.cash == null ? null : k.cash + (k.short_term_investments || 0);
     /* net debt, net debt / EBITDA and interest cover come from the hub (same definition as the bridge); older data falls back to the sum here */
     var ndN = V(c, 'net_debt'), levN = V(c, 'net_debt_to_ebitda'), covN = V(c, 'interest_cover'), eb = val(V(c, 'ebitda'));
-    var nd = ndN ? val(ndN) : (debt != null && cash != null ? debt - cash : null), lev = val(levN), cov = val(covN);
+    /* only the hub's net debt: no sum here, so a missing part is never counted as zero (plan F1.1 item 2) */
+    var nd = ndN ? val(ndN) : null, lev = val(levN), cov = val(covN);
+    function covText(x) { return x >= 100 ? 'over 100×' : L.mult(x); }
     var basis = covN && covN.formula ? plainFormula(covN.formula.replace(/^ebitda \/ /, '')) : 'interest expense';
     var title;
     if (nd == null) title = 'The debt and cash of ' + nm + ' cannot be netted from the filing.';
-    else if (nd < 0) title = nm + ' has ' + L.usd(-nd) + ' more cash than debt' + (cov != null ? ', and its EBITDA covers interest ' + L.mult(cov) + '.' : '.');
-    else title = nm + ' owes ' + L.usd(nd) + ' more than it holds in cash' + (lev != null ? ': ' + L.mult(lev) + ' its EBITDA' : '') + (cov != null ? ', with interest covered ' + L.mult(cov) + '.' : '.');
+    else if (nd < 0) title = nm + ' has ' + ((ndN && ndN.partial) ? 'about ' : '') + L.usd(-nd) + ' more cash than debt' + (cov != null ? ', and its EBITDA covers interest ' + covText(cov) + '.' : '.');
+    else title = nm + ' owes ' + ((ndN && ndN.partial) ? 'about ' : '') + L.usd(nd) + ' more than it holds in cash' + (lev != null ? ': ' + L.mult(lev) + ' its EBITDA' : '') + (cov != null ? ', with interest covered ' + covText(cov) + '.' : '.');
     p.appendChild(el('div', { 'class': 'panel-head' }, el('h2', { 'class': 'statement' }, title)));
     var tl = el('div', { 'class': 'tiles t4' });
-    tl.appendChild(tile('Debt and finance leases', { title: 'Debt and finance leases', def: 'Borrowings plus lease obligations that work like borrowing.', formula: 'debt + finance leases', working: debt == null ? null : usdOr(k.debt) + ' + ' + usdOr(k.finance_leases, '$0 (not reported)') + ' = ' + L.usd(debt), source: srcText(c), href: hrefOf(V(c, 'debt')), more: 'method.html#debt' }, usdOr(debt), 'fiscal year end ' + L.date(c.fy.end)));
-    tl.appendChild(tile('Cash and investments', { title: 'Cash and short-term investments', def: 'Cash plus liquid securities treated like cash.', formula: 'cash + short-term investments', working: cash == null ? null : usdOr(k.cash) + ' + ' + usdOr(k.short_term_investments, '$0 (not reported)') + ' = ' + L.usd(cash), source: srcText(c), href: hrefOf(V(c, 'cash')), more: 'method.html#cash' }, usdOr(cash), 'fiscal year end ' + L.date(c.fy.end)));
+    tl.appendChild(tile('Debt and finance leases', { title: 'Debt and finance leases', def: 'Borrowings plus lease obligations that work like borrowing.', formula: 'debt + finance leases', working: debt == null ? null : usdOr(k.debt) + (k.finance_leases != null ? ' + ' + L.usd(k.finance_leases) + ' = ' + L.usd(debt) : ' (finance leases not reported, not added)'), source: srcText(c), href: hrefOf(V(c, 'debt')), more: 'method.html#debt' }, usdOr(debt), 'fiscal year end ' + L.date(c.fy.end)));
+    tl.appendChild(tile('Cash and investments', { title: 'Cash and short-term investments', def: 'Cash plus liquid securities treated like cash.', formula: 'cash + short-term investments', working: cash == null ? null : usdOr(k.cash) + (k.short_term_investments != null ? ' + ' + L.usd(k.short_term_investments) + ' = ' + L.usd(cash) : ' (short-term investments not reported, not added)'), source: srcText(c), href: hrefOf(V(c, 'cash')), more: 'method.html#cash' }, usdOr(cash), 'fiscal year end ' + L.date(c.fy.end)));
     var partial = (levN && levN.partial) || (ndN && ndN.partial);
-    tl.appendChild(tile('Net debt / EBITDA', { title: DEFS.net_debt_to_ebitda[0], def: DEFS.net_debt_to_ebitda[1], formula: DEFS.net_debt_to_ebitda[2], working: lev == null ? null : L.usd(nd) + ' / ' + L.usd(eb) + ' = ' + L.mult(lev), source: srcText(c), href: hrefOf(V(c, 'debt')), caution: lev == null ? 'Not shown: ' + why(levN).toLowerCase() + '.' : (partial ? 'Partial: ' + reasonText(partial).toLowerCase() + '.' : null), more: 'method.html#net_debt_to_ebitda' },
-      lev == null ? 'n/a' : L.mult(lev), nd == null ? 'debt or cash not reported' : (nd < 0 ? 'net cash ' + L.usd(-nd) : 'net debt ' + L.usd(nd))));
+    var ndNote = { title: DEFS.net_debt_to_ebitda[0], def: DEFS.net_debt_to_ebitda[1], formula: DEFS.net_debt_to_ebitda[2], working: lev == null ? null : L.usd(nd) + ' / ' + L.usd(eb) + ' = ' + L.mult(lev), source: srcText(c), href: hrefOf(V(c, 'debt')), caution: lev == null ? 'Not shown: ' + lowerFirst(why(levN)) + '.' : (partial ? 'Partial: ' + lowerFirst(reasonText(partial)) + '.' : null), more: 'method.html#net_debt_to_ebitda' };
+    var proofs = proofLines(ndN);
+    if (proofs.length) ndNote.working = (ndNote.working ? ndNote.working + ' ' : '') + 'Parts without a tagged figure: ' + proofs.join('; ') + '.';
+    if (nd != null && nd < 0) {
+      ndNote.title = 'Net cash'; ndNote.working = L.usd(-nd) + ' more cash and short-term investments than debt' + (lev != null ? ' (net debt / EBITDA ' + L.mult(lev) + ')' : '') + '.' + (proofs.length ? ' Parts without a tagged figure: ' + proofs.join('; ') + '.' : '');
+      tl.appendChild(tile('Net cash', ndNote, (ndN && ndN.partial) ? approxValue(ndN, L.usd(-nd)) : L.usd(-nd), 'more cash than debt'));
+    } else tl.appendChild(tile('Net debt / EBITDA', ndNote,
+      lev == null ? 'n/a' : ((partial ? approxValue({ partial: partial }, L.mult(lev)) : L.mult(lev))), nd == null ? lowerFirst(why(ndN)) || 'debt or cash not reported' : 'net debt ' + L.usd(nd)));
     var paid = covN && covN.inputs && covN.inputs.length ? Math.abs(covN.inputs.reduce(function (s, i) { return s + (i.value || 0); }, 0)) : null;
-    tl.appendChild(tile('Interest cover', { title: DEFS.interest_cover[0], def: DEFS.interest_cover[1], formula: 'EBITDA / ' + basis, working: cov == null || paid == null ? null : L.usd(eb) + ' / ' + L.usd(paid) + ' = ' + L.mult(cov), source: srcText(c), href: hrefOf(covN), caution: cov == null ? 'Not shown: ' + why(covN).toLowerCase() + '.' : null, more: 'method.html#interest_cover' },
-      cov == null ? 'n/a' : L.mult(cov), cov == null ? why(covN) : 'EBITDA / ' + basis));
+    tl.appendChild(tile('Interest cover', { title: DEFS.interest_cover[0], def: DEFS.interest_cover[1], formula: 'EBITDA / ' + basis, working: cov == null || paid == null ? null : L.usd(eb) + ' / ' + L.usd(paid) + ' = ' + L.mult(cov), source: srcText(c), href: hrefOf(covN), caution: cov == null ? 'Not shown: ' + lowerFirst(why(covN)) + '.' : null, more: 'method.html#interest_cover' },
+      cov == null ? 'n/a' : covText(cov), cov == null ? why(covN) : 'EBITDA / ' + basis));
     p.appendChild(tl);
     var cols = el('div', { 'class': 'gl', style: 'margin-top:24px' }), a = el('div'), b = el('div');
     a.appendChild(el('h3', { 'class': 'vsub' }, 'Claims on the business and cash'));
@@ -350,7 +497,8 @@
     var n = 0, urls = {};
     lists.forEach(function (l) { l[2].forEach(function (k) { var nd = l[1] && l[1][k]; if (nd && L.isNum(nd.value)) { n++; var u = hrefOf(nd); if (u) urls[u] = 1; } }); });
     var k = Object.keys(urls).length, filed = filedOf(c);
-    p.appendChild(el('div', { 'class': 'panel-head' }, el('h2', { 'class': 'statement' }, n + ' figures on this page come from ' + L.word(k) + ' filing' + (k === 1 ? '' : 's') + (filed ? '; the latest was filed ' + L.date(filed) + '.' : '.'))));
+    var lq = c.latest && c.latest.basis === '10-Q' ? c.latest.quarter : null;
+    p.appendChild(el('div', { 'class': 'panel-head' }, el('h2', { 'class': 'statement' }, n + ' fiscal-year figures on this page come from ' + L.word(k) + ' filing' + (k === 1 ? '' : 's') + (filed ? ' (the 10-K filed ' + L.date(filed) + ')' : '') + (lq ? '; the last-twelve-months figures add the ' + lq.form + ' filed ' + L.date(lq.filed) + '.' : '.'))));
     function fmtFact(nd) { var v = nd.value; if (nd.unit === 'ratio') return L.pct(v); if (nd.unit === 'multiple') return L.mult(v); if (nd.unit === 'days') return L.days(v) + ' days'; if (nd.unit === 'USD/shares') return '$' + L.num(v, 2); if (nd.unit === 'shares') return L.num(v / 1e9, 2) + 'bn'; return L.usd(v); }
     function table(keys, obj) {
       var t = el('table', { 'class': 'dtable' });
@@ -361,15 +509,31 @@
         var ok = L.isNum(nd.value), inp = (nd.inputs || [])[0], href = hrefOf(nd);
         tb.appendChild(el('tr', null, [
           el('th', { scope: 'row' }, (DEFS[key] ? DEFS[key][0] : key.replace(/_/g, ' '))),
-          el('td', { 'class': 'r' }, ok ? fmtFact(nd) : 'n/a'),
-          el('td', { 'class': 'fx', title: ok ? null : reasonText(nd.reason) }, ok ? (plainFormula(nd.formula || nd.rule) || 'as filed') : el('span', { 'class': 'rs' }, reasonText(nd.reason))),
+          el('td', { 'class': 'r' }, ok ? (nd.partial ? '≈' : '') + fmtFact(nd) : 'n/a'),
+          el('td', { 'class': 'fx', title: ok ? null : reasonText(nd.reason) }, ok ? [plainFormula(nd.formula || nd.rule) || 'as filed',
+            nd.partial ? el('span', { 'class': 'rs' }, ' Partial: ' + lowerFirst(reasonText(String(nd.partial).replace(/^approximate:\s*/i, ''))) + '.') : null] : el('span', { 'class': 'rs' }, reasonText(nd.reason))),
           el('td', null, ok && inp && inp.period_end ? L.date(inp.period_end) : ''),
-          el('td', null, ok && filed ? L.date(filed) : ''),
-          el('td', null, ok && href ? el('a', { href: href, target: '_blank', rel: 'noopener' }, '10-K') : '')]));
+          el('td', null, ok && (inp && inp.filed || filed) ? L.date(inp && inp.filed || filed) : ''),
+          el('td', null, ok && href ? el('a', { href: href, target: '_blank', rel: 'noopener' }, inp && inp.form || '10-K') : '')]));
       });
       t.appendChild(tb); return el('div', { 'class': 'table-scroll', tabindex: '0', role: 'region', 'aria-label': 'Source facts. Scrolls sideways if narrow.' }, t);
     }
     p.appendChild(table(lists[0][2].concat(lists[1][2].map(function (k) { return k; })), Object.assign({}, lists[0][1], lists[1][1])));
+    /* the last-twelve-months figures, with the filings behind them (plan F1.1 item 11) */
+    var lb = c.latest;
+    if (lb && lb.basis === '10-Q' && lb.metrics) {
+      var lt = el('table', { 'class': 'dtable' }), ltb = el('tbody');
+      lt.appendChild(el('thead', null, el('tr', null, ['Last twelve months', 'Value', 'Formula or rule', 'Period', 'Filings'].map(function (h, i) { return el('th', { scope: 'col', 'class': i === 1 ? 'r' : '' }, h); }))));
+      [['revenue', 'Revenue'], ['operating_income', 'Operating income'], ['ebitda', 'EBITDA'], ['cfo', 'Cash from operations'], ['capex', 'Capital spending'], ['fcf', 'Free cash flow'], ['net_income', 'Net income']].forEach(function (x) {
+        var m = lb.metrics[x[0]]; if (!m) return;
+        var ok = L.isNum(m.value);
+        ltb.appendChild(el('tr', null, [el('th', { scope: 'row' }, x[1]), el('td', { 'class': 'r' }, ok ? (m.partial ? '≈' : '') + L.usd(m.value) : 'n/a'),
+          el('td', { 'class': 'fx' }, ok ? (plainFormula(m.formula) || 'fiscal year + year to date − last year to date') : el('span', { 'class': 'rs' }, reasonText(m.reason))),
+          el('td', null, lb.period ? L.date(lb.period.start) + ' – ' + L.date(lb.period.end) : ''), el('td', null, ok ? (sourcesOf(m.inputs) || '') : '')]));
+      });
+      lt.appendChild(ltb);
+      p.appendChild(el('div', { 'class': 'table-scroll', tabindex: '0', role: 'region', 'aria-label': 'Last-twelve-months facts. Scrolls sideways if narrow.', style: 'margin-top:16px' }, lt));
+    }
     p.appendChild(el('details', { 'class': 'fold', style: 'margin-top:16px' }, [el('summary', null, [lists[2][0], el('small', null, lists[2][2].length + ' facts')]), el('div', { 'class': 'fold-body' }, table(lists[2][2], lists[2][1]))]));
     var mr = MROW[c.ticker];
     if (mr) {
@@ -406,7 +570,7 @@
       function get(key, label, applies, notApplies) {
         if (!applies) { notes.push(label + ': ' + notApplies); return null; }
         if (L.isNum(y[key])) return y[key];
-        notes.push(label + ': ' + reasonText(rs[key]).toLowerCase()); return null;
+        notes.push(label + ': ' + lowerFirst(reasonText(rs[key]))); return null;
       }
       return [c.ticker, L.niceName(c.name), y.start || null, y.end || null,
         get('revenue', 'Revenue', true),
@@ -419,7 +583,7 @@
   }
   function printLine(c) {
     var p = $('print-line'); if (!p) return;
-    p.textContent = 'The Lab · lab.aabdurashidov.ch · ' + L.niceName(c.name) + ' (' + c.ticker + '), fiscal year to ' + L.date(c.fy.end) + ' · Source: SEC EDGAR 10-K · Printed ' + L.date(new Date().toISOString().slice(0, 10)) + ' · Not investment advice.';
+    p.textContent = 'The Lab · lab.aabdurashidov.ch · ' + L.niceName(c.name) + ' (' + c.ticker + '), fiscal year to ' + L.date(c.fy.end) + ' · Source: SEC EDGAR 10-K' + (c.latest && c.latest.basis === '10-Q' && c.latest.quarter ? ' and ' + c.latest.quarter.form + ' filed ' + L.date(c.latest.quarter.filed) : '') + ' · Printed ' + L.date(new Date().toISOString().slice(0, 10)) + ' · Not investment advice.';
   }
 
   /* ---------- page ---------- */

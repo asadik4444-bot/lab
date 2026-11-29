@@ -52,25 +52,29 @@
   var WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
   function isNum(v) { return typeof v === 'number' && isFinite(v); }
   function nfix(v, d) { return Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  /* the sign of a shown number: a value that rounds to zero is shown without a sign, never as "-0.0" (28 Nov 2026) */
+  function sgn(v, d) { return v < 0 && /[1-9]/.test(nfix(v, d)) ? MINUS : ''; }
+  function sgnS(v, d) { return /[1-9]/.test(nfix(v, d)) ? (v < 0 ? MINUS : '+') : ''; }
+  Lab.sgn = sgn;
   Lab.isNum = isNum;
   Lab.word = function (n) { return WORDS[n] != null ? WORDS[n] : String(n); };
-  Lab.num = function (v, d) { return isNum(v) ? (v < 0 ? MINUS : '') + nfix(v, d == null ? 0 : d) : ''; };
+  Lab.num = function (v, d) { d = d == null ? 0 : d; return isNum(v) ? sgn(v, d) + nfix(v, d) : ''; };
   Lab.usd = function (v) {
     if (!isNum(v)) return '';
     var a = Math.abs(v), s = v < 0 ? MINUS : '';
     if (a >= 1e12) return s + '$' + nfix(a / 1e12, 2) + 'tn';
     if (a >= 1e9) return s + '$' + nfix(a / 1e9, a >= 1e11 ? 0 : 1) + 'bn';
     if (a >= 1e6) return s + '$' + nfix(a / 1e6, 0) + 'mn';
-    return s + '$' + nfix(a, 0);
+    return sgn(v, 0) + '$' + nfix(a, 0);
   };
-  Lab.ps = function (v, ref) { return isNum(v) ? (v < 0 ? MINUS : '') + '$' + nfix(v, Math.abs(isNum(ref) ? ref : v) >= 100 ? 0 : 2) : ''; };
+  Lab.ps = function (v, ref) { var d = Math.abs(isNum(ref) ? ref : v) >= 100 ? 0 : 2; return isNum(v) ? sgn(v, d) + '$' + nfix(v, d) : ''; };
   /* a share cannot be worth less than zero: show "below 0" */
   Lab.psz = function (v, ref) { return isNum(v) && v < 0 ? 'below 0' : Lab.ps(v, ref); };
-  Lab.pct = function (v, d) { return isNum(v) ? (v < 0 ? MINUS : '') + nfix(v * 100, d == null ? 1 : d) + '%' : ''; };
-  Lab.pctS = function (v, d) { return isNum(v) ? (v < 0 ? MINUS : '+') + nfix(v * 100, d == null ? 1 : d) + '%' : ''; };
-  Lab.mult = function (v) { return isNum(v) ? (v < 0 ? MINUS : '') + nfix(v, 1) + '\u00d7' : ''; };
-  Lab.days = function (v) { return isNum(v) ? (v < 0 ? MINUS : '') + nfix(v, 1) : ''; };
-  Lab.pp = function (v) { return isNum(v) ? (v < 0 ? MINUS : '+') + nfix(v, 1) + ' pp' : ''; };
+  Lab.pct = function (v, d) { d = d == null ? 1 : d; return isNum(v) ? sgn(v * 100, d) + nfix(v * 100, d) + '%' : ''; };
+  Lab.pctS = function (v, d) { d = d == null ? 1 : d; return isNum(v) ? sgnS(v * 100, d) + nfix(v * 100, d) + '%' : ''; };
+  Lab.mult = function (v) { return isNum(v) ? sgn(v, 1) + nfix(v, 1) + '\u00d7' : ''; };
+  Lab.days = function (v) { return isNum(v) ? sgn(v, 1) + nfix(v, 1) : ''; };
+  Lab.pp = function (v) { return isNum(v) ? sgnS(v, 1) + nfix(v, 1) + ' pp' : ''; };
   function parseDate(s) {
     if (!s) return null;
     var m = /^(\d{4})-(\d{2})(?:-(\d{2}))?(?:[ T](\d{2}):(\d{2}))?/.exec(s);
@@ -89,7 +93,8 @@
   /* a change chip: arrow and sign; colour follows direction only (up green, down red) */
   Lab.chg = function (value, text, o) {
     // Direction follows the DISPLAYED rounding (logic rule, KPIS_AND_FEEDS §6): "+0.0%" is flat, never a green arrow.
-    var shownZero = /^[+−-]?0(?:[.,]0+)?\s*(?:%|pp|×)?$/.test(String(text == null ? '' : text).trim());
+    // The first number of the text decides, also when words follow it ("+0.0% vs FY2024", 28 Nov 2026).
+    var shownZero = /^[+−-]?0(?:[.,]0+)?\s*(?:%|pp|×)?(?:\s|$)/.test(String(text == null ? '' : text).trim());
     var dir = !isNum(value) || value === 0 || shownZero ? 'flat' : (value > 0 ? 'up' : 'down');
     var arrow = dir === 'flat' ? '\u25AC' : (dir === 'up' ? UP : DOWN);
     return el('span', { 'class': 'chg ' + dir + (o && o.neutral && dir !== 'flat' ? ' neu' : '') }, [el('span', { 'aria-hidden': 'true' }, arrow), el('span', null, text)]);
@@ -643,6 +648,10 @@
       Lab.rememberBuild(built);
       var txt = [s.overdue ? 'Refresh overdue · Last build ' : 'Built ', el('b', null, Lab.stamp(built)), ' · ' + fine + ' of ' + srcs.length + ' ', el('span', { 'class': 'w-src' }, 'sources '), 'within their age limits'];
       if (bad.length) { var x = bad[0], nm = x.label.charAt(0).toLowerCase() + x.label.slice(1); txt.push(' · ' + nm + ' needs review'); }
+      /* company reports (28 Nov 2026): a company whose newest report is not in the data, and filing lists too old to confirm */
+      var cf = s.company_freshness || null;
+      if (cf && cf.behind) txt.push(' · ' + Lab.word(cf.behind) + ' compan' + (cf.behind === 1 ? 'y' : 'ies') + ' behind');
+      if (cf && cf.filing_list_unconfirmed) txt.push(' · freshness unconfirmed for ' + Lab.word(cf.filing_list_unconfirmed));
       var b = el('button', { type: 'button', 'class': 'status' + (fresh && !reduced ? ' pulse' : '') }, [el('span', { 'class': 'dot', 'aria-hidden': 'true' }), el('span', null, txt)]);
       Lab.tip(b, { title: 'Build and source dates', def: 'Freshness uses the current time. A public build is overdue after 36 hours. Observation dates do not change merely because a fetch succeeds.', working: srcs.map(function (x) { return x.label + ': ' + (STALE_WORDS[x.state] || x.state) + ', newest data ' + Lab.date(x.newest_data) + (x.newest_filing ? ', newest filing ' + Lab.date(x.newest_filing) : '') + ', checked ' + Lab.stamp(x.checked_at); }).join('. '), source: 'status.json, build ' + Lab.stamp(built) + (s.run.git_commit ? ', commit ' + s.run.git_commit.slice(0, 7) : ''), more: 'method.html#pipeline' });
       host.textContent = ''; host.appendChild(b);

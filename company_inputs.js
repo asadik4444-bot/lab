@@ -26,6 +26,12 @@
     taxRate:{min:0,max:99.99},daRatio:{min:0},capexRatio:{min:0},wcRatio:{},price:{min:.000001},shares:{min:.000001},
     riskFree:{},beta:{min:0},erp:{min:0},costDebt:{min:0},debtTaxRate:{min:0,max:99.99},debtWeightValue:{min:0},
     debt:{min:0},financeLeases:{min:0},nci:{min:0},cash:{min:0},investments:{min:0},terminalGrowth:{min:-99.99},terminalRoc:{min:.000001}};
+  /* The valid range of each slider of the valuation page, in the units of the form. A slider never gives a value
+     outside it, and its drawn scale never passes it. Each range lies inside LIMITS. A year-10 margin of 0 or less
+     leaves no positive profit for the terminal value, so the margin slider starts above 0 (at its first step, 0.1).
+     Growth stays inside the range of the reverse growth search (−50% to 100%). Beta runs from 0 to 3 on both
+     levels: the rate slider of the simple view and the beta slider of the detailed path. */
+  const SLIDERS={growth:{min:-50,max:100},targetMargin:{min:.1,max:100},beta:{min:0,max:3}};
   const DATES=['valuationDate','shareDate'];
   const isDay=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
   /* What stops a result for the form values q, as [input, reason] pairs. The reasons are 'missing', 'out of range'
@@ -55,9 +61,15 @@
       if(finite(value)&&percentageKeys.has(key))value=Number(value.toFixed(2));
       inputs[key]={value,kind:value==null?'missing':kind,note,source:source(n),date:date(n)};
     };
-    const fact=(key,n,scale=1)=>set(key,val(n)==null?null:val(n)/scale,n?.formula?'derived':'reported',
-      val(n)==null?'No accepted filing reference. Enter your own assumption.':
-        'Filing reference at '+day(date(n)||fy)+(n?.partial?'. Partial reference: '+n.partial:'')+'. Editing it creates your assumption.',n);
+    // A partial filing figure (a part of it is not in the filing data, e.g. debt without its short-term borrowings) keeps
+    // its value but is flagged like a provisional input, so the result warnings name it (code gate, 28 Nov 2026).
+    const partialKeys=[];
+    const fact=(key,n,scale=1)=>{
+      set(key,val(n)==null?null:val(n)/scale,n?.formula?'derived':'reported',
+        val(n)==null?'No accepted filing reference. Enter your own assumption.':
+          'Filing reference at '+day(date(n)||fy)+(n?.partial?'. Partial reference: '+n.partial:'')+'. Editing it creates your assumption.',n);
+      if(val(n)!=null&&n?.partial){inputs[key].kind='provisional';partialKeys.push(key);}
+    };
     const assumption=(key,value,note,n)=>set(key,value,'assumption',note,n);
     fact('revenue',f.revenue,1e6);
     set('margin',ratio(val(f.operating_income),rev)==null?null:val(f.operating_income)/rev*100,'derived','Opening EBIT margin from the annual filing. Forecast margins may differ.',f.operating_income);
@@ -184,6 +196,9 @@
       if(inputs.wcRatio.value==null)assume('wcRatio',0,'Assumed 0%: the filing does not tag receivables, inventory and payables together, so the generated forecast models no working capital. Annual inputs can set a ratio for each year.');
       if(inputs.financeLeases.value==null)assume('financeLeases',0,'Assumed 0.'+why(v.finance_leases)+' Check the lease note.');
       if(inputs.nci.value==null)assume('nci',0,'Assumed 0.'+why(v.nci)+' Check the balance sheet.');
+      // 28 Nov 2026: the hub no longer counts a company without any debt tag as debt-free (no silent zero). The model
+      // then starts from a flagged provisional 0 that the visitor can replace, as for leases and investments.
+      if(inputs.debt.value==null)assume('debt',0,'Assumed 0.'+why(v.debt)+' Check the balance sheet and the debt note.');
       if(inputs.investments.value==null)assume('investments',0,'Assumed 0.'+why(v.short_term_investments)+' Add non-operating investments if the company holds them.');
       if(inputs.beta.value==null)assume('beta',1,'Assumed market beta of 1.0. No published beta is loaded.');
       if(inputs.costDebt.value==null&&finite(inputs.riskFree.value)){
@@ -197,7 +212,7 @@
       inputs.debtWeightValue.value=inputs.debt.value+inputs.financeLeases.value;inputs.debtWeightValue.kind='assumption';
     }
     const priced=accepted.includes('price');
-    return {eligible:!c.financial,company:c,inputs,marketSourced:priced,sourcedFields:accepted,provisionalFields:provisional,staleFields:stale,
+    return {eligible:!c.financial,company:c,inputs,marketSourced:priced,sourcedFields:accepted,provisionalFields:provisional.concat(partialKeys.filter(k=>provisional.indexOf(k)<0)),staleFields:stale,
       quoteDate:priced?inputs.price.date:null,sourceWarnings:own(market)?.warnings||[],
       // A company with two or more share classes has no cover count. The filing's diluted average is never
       // used as the current count on its own: the page offers it, and the visitor decides.
@@ -209,5 +224,5 @@
       period:fy,source:source(f.revenue),referenceCount:Object.values(inputs).filter(x=>['reported','derived','reference'].includes(x.kind)).length,
       error:c.financial?'Banks and insurers need equity-based valuation methods. Generic enterprise DCF and EV/EBITDA are not applied.':null};
   }
-  return {build,problems,LIMITS,STALE_DAYS};
+  return {build,problems,LIMITS,SLIDERS,STALE_DAYS};
 });

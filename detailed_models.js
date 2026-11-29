@@ -1,7 +1,8 @@
 /* Detailed models use reported inputs as references and visitor assumptions only in this browser. */
 (function () {
   'use strict';
-  const M = window.DetailedMath, L = window.Lab, el = L.el;
+  const M = window.DetailedMath, L = window.Lab, el = L.el, N = window.LabNum;
+  const isNumber = n => n.dataset.num !== undefined;
   const value = n => n && M.finite(n.value) ? n.value : null;
   const pct = x => M.finite(x) ? (x * 100).toFixed(2) + '%' : '—';
   const number = x => M.finite(x) ? x.toLocaleString('en-US', { maximumFractionDigits: 2 }) : '—';
@@ -23,12 +24,21 @@
       const box = el('details', { class: 'fold' }, [el('summary', null, name), grid]);
       box.open = open; form.append(box); return grid;
     }
+    /* A number field. With LabNum (numparse.js on the page) it is a text field with a decimal keyboard and a data-num
+       mark: a single comma is the decimal sign, the bounds apply after the parse, and the mouse wheel cannot change it.
+       A page without LabNum keeps a number field, and the wheel cannot change that field either. */
     function input(parent, key, label, v, note, opts = {}) {
-      const node = el('input', { type: opts.type || 'number', id: 'model-' + key, name: key, step: 'any' });
-      if (node.type === 'number') node.value = valText(v); else node.value = v || '';
+      const numeric = !opts.type || opts.type === 'number', text = numeric && !!N, [name, unit] = label.split(' · ');
+      const node = el('input', text ? { type: 'text', inputmode: 'decimal', autocomplete: 'off', spellcheck: 'false', 'data-num': true, 'data-label': name,
+        'data-unit': unit === '%' ? '%' : null, id: 'model-' + key, name: key } : { type: opts.type || 'number', id: 'model-' + key, name: key, step: 'any' });
+      if (numeric) node.value = valText(v); else node.value = v || '';
       if (opts.required !== false) node.required = true;
       if (opts.min != null) node.min = opts.min;
       if (opts.max != null) node.max = opts.max;
+      if (text && N.keypad) N.keypad(node);
+      // After a valid entry the field shows the number that the model reads: "1,5" becomes "1.5".
+      if (text) node.addEventListener('change', () => { if (N.parse(node.value).ok) node.value = N.show(node.value); });
+      else if (numeric) node.addEventListener('wheel', e => { if (document.activeElement === node) e.preventDefault(); }, { passive: false });
       const small = el('small', { id: 'model-note-' + key }, note || 'Visitor assumption. Required before calculation.');
       node.setAttribute('aria-describedby', small.id);
       parent.append(el('label', { class: 'model-field', for: node.id }, [el('span', null, label), node, small]));
@@ -42,11 +52,15 @@
     }
     function read() {
       return Object.fromEntries(Object.entries(fields).map(([k, n]) => [k,
-        n.type === 'checkbox' ? n.checked : n.type === 'number' ? (n.value.trim() === '' ? null : Number(n.value)) : n.value]));
+        n.type === 'checkbox' ? n.checked : isNumber(n) ? N.value(n) : n.type === 'number' ? (n.value.trim() === '' ? null : Number(n.value)) : n.value]));
     }
+    // The one check of the text of every number field: the submit runs it, so checkValidity names each field and its limits.
+    const validate = () => Object.values(fields).forEach(n => { if (isNumber(n)) N.field(n); });
     const button = el('button', { class: 'btn', type: 'submit' }, 'Calculate with these assumptions');
     const reset = el('button', { class: 'btn', type: 'button' }, 'Reset inputs');
     reset.addEventListener('click', () => { form.reset(); output.replaceChildren(el('p', null, 'Inputs reset. Calculate again to update the result.')); });
+    // A reset brings back the defaults, so no field keeps the message of a refused text.
+    form.addEventListener('reset', () => queueMicrotask(() => Object.values(fields).forEach(n => { if (isNumber(n)) { n.setCustomValidity(''); n.removeAttribute('aria-invalid'); } })));
     function finish(calculate) {
       form.append(el('div', { class: 'model-actions' }, [button, reset]));
       host.append(form, output);
@@ -56,10 +70,15 @@
       form.addEventListener('input', changed);
       form.addEventListener('submit', e => {
         e.preventDefault();
+        validate();
         if (!form.checkValidity()) {
-          const bad = Array.from(form.querySelectorAll(':invalid'));
+          const bad = Array.from(form.querySelectorAll('input:invalid'));
           bad.forEach(n => { const d = n.closest('details'); if (d) d.open = true; });
-          output.replaceChildren(el('p', {class:'model-warning',role:'alert'}, 'Complete the required inputs and confirmations.'));
+          // The message names each refused number field and its limits. A missing confirmation keeps the short line.
+          const named = bad.filter(isNumber).map(n => n.validationMessage), boxes = bad.some(n => n.type === 'checkbox');
+          output.replaceChildren(el('p', {class:'model-warning',role:'alert'}, named.length ? named.slice(0, 3).join(' ') +
+            (named.length > 3 ? ' ' + (named.length - 3) + ' more fields need a valid number.' : '') + (boxes ? ' Complete the required confirmations.' : '') :
+            'Complete the required inputs and confirmations.'));
           if (bad[0]) { bad[0].focus(); bad[0].reportValidity(); }
           return;
         }
