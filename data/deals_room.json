@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "as_of": "2026-11-29",
+  "as_of": "2026-11-30",
   "headline": {
     "text": "123 US public-company merger proxies and tender offers were filed from May to October 2026: about as many as the 122 in the same months a year earlier (SPACs excluded).",
     "last": 123,
@@ -176,7 +176,7 @@
     },
     {
       "month": "2026-11",
-      "proxies": 11,
+      "proxies": 13,
       "proxies_spac": 6,
       "tenders": 4,
       "tenders_spac": 0
@@ -184,14 +184,34 @@
   ],
   "window": [
     "2024-12-01",
-    "2026-11-29"
+    "2026-11-30"
   ],
   "amendments_skipped": {
     "SC TO-T": 379
   },
   "spac_filings": 109,
-  "filings_total": 595,
+  "filings_total": 597,
   "recent": [
+    {
+      "name": "Braze, Inc.",
+      "tickers": [
+        "BRZE"
+      ],
+      "form": "DEFM14A",
+      "form_label": "Merger proxies (DEFM14A)",
+      "file_date": "2026-11-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1676238/000114036126045933/"
+    },
+    {
+      "name": "CCC Intelligent Solutions Holdings Inc.",
+      "tickers": [
+        "CCC"
+      ],
+      "form": "DEFM14A",
+      "form_label": "Merger proxies (DEFM14A)",
+      "file_date": "2026-11-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1818201/000114036126045928/"
+    },
     {
       "name": "AYTU BIOPHARMA, INC",
       "tickers": [
@@ -289,26 +309,6 @@
       "form_label": "Merger proxies (DEFM14A)",
       "file_date": "2026-11-09",
       "url": "https://www.sec.gov/Archives/edgar/data/1542447/000154244726000119/"
-    },
-    {
-      "name": "Option Care Health, Inc.",
-      "tickers": [
-        "OPCH"
-      ],
-      "form": "DEFM14A",
-      "form_label": "Merger proxies (DEFM14A)",
-      "file_date": "2026-11-09",
-      "url": "https://www.sec.gov/Archives/edgar/data/1014739/000114036126042547/"
-    },
-    {
-      "name": "Criteo S.A.",
-      "tickers": [
-        "CRTO"
-      ],
-      "form": "DEFM14A",
-      "form_label": "Merger proxies (DEFM14A)",
-      "file_date": "2026-11-05",
-      "url": "https://www.sec.gov/Archives/edgar/data/1576427/000162828026070665/"
     }
   ],
   "sponsors": [
