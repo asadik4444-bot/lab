@@ -1,25 +1,18 @@
 {
   "schema_version": 2,
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-04",
   "headline": {
-    "text": "123 US public-company merger proxies and tender offers were filed from May to October 2026: about as many as the 122 in the same months a year earlier (SPACs excluded).",
-    "last": 123,
-    "year_earlier": 122,
-    "change": 0.008196721311475308,
-    "from": "2026-05",
-    "to": "2026-10",
-    "compare_from": "2025-05",
-    "compare_to": "2025-10"
+    "text": "117 US public-company merger proxies and tender offers were filed from June to November 2026: about as many as the 121 in the same months a year earlier (SPACs excluded).",
+    "last": 117,
+    "year_earlier": 121,
+    "change": -0.03305785123966942,
+    "from": "2026-06",
+    "to": "2026-11",
+    "compare_from": "2025-06",
+    "compare_to": "2025-11"
   },
   "flow_title": "About 20 filings a month over the last 23 full months; the busiest was December 2025 with 34.",
   "monthly": [
-    {
-      "month": "2024-12",
-      "proxies": 16,
-      "proxies_spac": 5,
-      "tenders": 5,
-      "tenders_spac": 0
-    },
     {
       "month": "2025-01",
       "proxies": 13,
@@ -180,18 +173,55 @@
       "proxies_spac": 6,
       "tenders": 4,
       "tenders_spac": 0
+    },
+    {
+      "month": "2026-12",
+      "proxies": 3,
+      "proxies_spac": 2,
+      "tenders": 0,
+      "tenders_spac": 0
     }
   ],
   "window": [
-    "2024-12-01",
-    "2026-11-30"
+    "2025-01-01",
+    "2026-12-04"
   ],
   "amendments_skipped": {
-    "SC TO-T": 379
+    "SC TO-T": 371
   },
-  "spac_filings": 109,
-  "filings_total": 597,
+  "spac_filings": 106,
+  "filings_total": 576,
   "recent": [
+    {
+      "name": "GoPro, Inc.",
+      "tickers": [
+        "GPRO"
+      ],
+      "form": "DEFM14A",
+      "form_label": "Merger proxies (DEFM14A)",
+      "file_date": "2026-12-03",
+      "url": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026077117/"
+    },
+    {
+      "name": "ADT Inc.",
+      "tickers": [
+        "ADT"
+      ],
+      "form": "DEFM14A",
+      "form_label": "Merger proxies (DEFM14A)",
+      "file_date": "2026-12-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1703056/000162828026076564/"
+    },
+    {
+      "name": "Accelerant Holdings",
+      "tickers": [
+        "ARX"
+      ],
+      "form": "DEFM14A",
+      "form_label": "Merger proxies (DEFM14A)",
+      "file_date": "2026-12-01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1997350/000110465926133447/"
+    },
     {
       "name": "Braze, Inc.",
       "tickers": [
@@ -281,34 +311,6 @@
       "form_label": "Merger proxies (DEFM14A)",
       "file_date": "2026-11-13",
       "url": "https://www.sec.gov/Archives/edgar/data/857005/000114036126043760/"
-    },
-    {
-      "name": "LIFECORE BIOMEDICAL, INC. \\DE\\",
-      "tickers": [
-        "LFCR"
-      ],
-      "form": "DEFM14A",
-      "form_label": "Merger proxies (DEFM14A)",
-      "file_date": "2026-11-13",
-      "url": "https://www.sec.gov/Archives/edgar/data/1005286/000114036126043742/"
-    },
-    {
-      "name": "DoubleDown Interactive Co., Ltd.",
-      "tickers": [
-        "DDI"
-      ],
-      "form": "SC TO-T",
-      "form_label": "Third-party tender offers (SC TO-T)",
-      "file_date": "2026-11-10",
-      "url": "https://www.sec.gov/Archives/edgar/data/1799567/000119312526455784/"
-    },
-    {
-      "name": "RREEF Property Trust, Inc.",
-      "tickers": [],
-      "form": "DEFM14A",
-      "form_label": "Merger proxies (DEFM14A)",
-      "file_date": "2026-11-09",
-      "url": "https://www.sec.gov/Archives/edgar/data/1542447/000154244726000119/"
     }
   ],
   "sponsors": [
@@ -376,13 +378,6 @@
   "roster_date": "2026-11-02",
   "fundraising": [
     {
-      "quarter": "2024Q4",
-      "new_notices": 1293,
-      "amendments": 820,
-      "amount_sold_new": 20152566522.0,
-      "indefinite_new": 889
-    },
-    {
       "quarter": "2025Q1",
       "new_notices": 1317,
       "amendments": 718,
@@ -435,10 +430,6 @@
   "fundraising_types": {
     "Private Equity Fund": [
       {
-        "quarter": "2024Q4",
-        "new": 1293
-      },
-      {
         "quarter": "2025Q1",
         "new": 1317
       },
@@ -468,10 +459,6 @@
       }
     ],
     "Venture Capital Fund": [
-      {
-        "quarter": "2024Q4",
-        "new": 1644
-      },
       {
         "quarter": "2025Q1",
         "new": 1697
@@ -503,10 +490,6 @@
     ],
     "Hedge Fund": [
       {
-        "quarter": "2024Q4",
-        "new": 373
-      },
-      {
         "quarter": "2025Q1",
         "new": 524
       },
@@ -536,10 +519,6 @@
       }
     ],
     "Other Investment Fund": [
-      {
-        "quarter": "2024Q4",
-        "new": 942
-      },
       {
         "quarter": "2025Q1",
         "new": 861
@@ -571,7 +550,6 @@
     ]
   },
   "formd_quarters": [
-    "2024Q4",
     "2025Q1",
     "2025Q2",
     "2025Q3",

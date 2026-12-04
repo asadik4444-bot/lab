@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
   "private": false,
-  "universe_as_of": "2026-11-30",
+  "universe_as_of": "2026-12-04",
   "rank_basis": "public_float_unverified",
-  "fundamentals_built": "2026-11-30 19:44 UTC",
-  "valuation_built": "2026-11-30 19:45 UTC",
+  "fundamentals_built": "2026-12-04 15:22 UTC",
+  "valuation_built": "2026-12-04 15:22 UTC",
   "defaults": {
     "erp": 0.05,
     "terminal_growth": 0.025,
@@ -13,12 +13,12 @@
       0.2
     ],
     "ust10y": {
-      "value": 0.049400000000000006,
-      "date": "2026-11-27",
-      "credit": "Source: U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates (10 Yr), accessed 2026-11-30"
+      "value": 0.0508,
+      "date": "2026-12-03",
+      "credit": "Source: U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates (10 Yr), accessed 2026-12-04"
     },
-    "discount_rate": 0.0994,
-    "discount_rate_text": "US 10-year Treasury 4.94% on 27 November 2026 is the risk-free reference. Company WACC also uses your beta, equity risk premium, borrowing cost, tax rate, and equity/debt weights"
+    "discount_rate": 0.1008,
+    "discount_rate_text": "US 10-year Treasury 5.08% on 3 December 2026 is the risk-free reference. Company WACC also uses your beta, equity risk premium, borrowing cost, tax rate, and equity/debt weights"
   },
   "definitions": {
     "debt_rule": "1. DebtLongtermAndShorttermCombinedAmount when reported (the company's own total). Whether it holds finance leases\n       follows from an exact tie-out to lease-free or lease-inclusive amounts of the same 10-K, else it is unknown and\n       reported finance leases are not added (net debt partial without filing evidence).\n    2. Else noncurrent debt + current debt, where current debt is DebtCurrent when reported (it holds the short-term\n       borrowings; by its definition it may hold current finance leases), otherwise current maturities plus\n       short-term borrowings (ShortTermBorrowings, else CommercialPaper plus OtherShortTermBorrowings); short-term\n       borrowings equal to the current maturities are the same line and are counted once. For an issuer that tags\n       current maturities only by segment (listed by hand: Caterpillar), the current maturities come from its debt\n       maturity schedule. Where a hand-checked rule names another concept for the balance-sheet current debt\n       (Chevron: ShortTermBorrowings, because its DebtCurrent is the subtotal before short-term debt reclassified\n       into long-term debt), that concept is the current debt, and the rule states whether it holds the current\n       finance leases.\n    3. Else LongTermDebt (including current maturities) plus short-term borrowings. When DebtCurrent is also tagged,\n       LongTermDebt is the noncurrent part only by a hand-checked rule for that 10-K (Tesla: its debt table) or when\n       DebtInstrumentCarryingAmount equals LongTermDebt + DebtCurrent + a tagged unamortized amount exactly;\n       otherwise the current debt is unknown and the total is partial.\n    4. Else the current parts alone (DebtCurrent, or current maturities plus short-term borrowings).\n    5. With no debt tag at all, no debt figure (net debt unavailable), unless a hand-checked evidence entry for the\n       10-K states that the company has no noncurrent debt, no current debt and no short-term borrowings: then 0,\n       with that evidence. A blocked (conflicting) tag is never 0.\n    Every part that no tag reports (current maturities, short-term borrowings, noncurrent debt) needs a reported\n    value or an evidence entry for the 10-K the figure uses; otherwise the total is partial and names the part.\n    Hand-checked rules (a current-debt concept, a short-term investments concept such as us-gaap:Investments for\n    Mastercard and Visa, and notes on amounts in lines that net debt does not use) quote their 10-K and count only\n    for its accession; for a newer 10-K a failed check names the rule. A note never clears a part: it states the\n    amount and the line.\n\n    The second value maps \"noncurrent\" and \"current\" to True when that maturity's debt tag includes finance leases,\n    False when it excludes them (or no debt tag covers that maturity), None when unknown.",
@@ -34,7 +34,7 @@
     }
   },
   "freshness_summary": {
-    "checked_at": "2026-11-30T19:44:56Z",
+    "checked_at": "2026-12-04T15:22:10Z",
     "companies": 50,
     "filing_list_unconfirmed": 0,
     "newer_report": 1,
@@ -1337,13 +1337,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:39:58Z",
+            "fetched_at": "2026-12-04T15:16:01Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -2045,7 +2045,7 @@
         "defaults": {
           "growth": 0.2,
           "margin": 0.4487206835461631,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -2848,13 +2848,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:40:01Z",
+            "fetched_at": "2026-12-04T15:16:04Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -4928,13 +4928,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:40:04Z",
+            "fetched_at": "2026-12-04T15:16:07Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -5660,7 +5660,7 @@
         "defaults": {
           "growth": 0.1778868679984666,
           "margin": 0.2092768478834295,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -6940,13 +6940,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:40:07Z",
+            "fetched_at": "2026-12-04T15:16:12Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -7660,7 +7660,7 @@
         "defaults": {
           "growth": 0.12377754683294695,
           "margin": 0.013283092509851515,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -8944,13 +8944,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:40:10Z",
+            "fetched_at": "2026-12-04T15:16:17Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -9635,7 +9635,7 @@
         "defaults": {
           "growth": 0.15090081081544376,
           "margin": 0.18339591308365005,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -10921,13 +10921,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:40:13Z",
+            "fetched_at": "2026-12-04T15:16:20Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -11582,7 +11582,7 @@
         "defaults": {
           "growth": 0.2,
           "margin": 0.23351533637473515,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -12938,13 +12938,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:40:15Z",
+            "fetched_at": "2026-12-04T15:16:23Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -14205,13 +14205,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:40:17Z",
+            "fetched_at": "2026-12-04T15:16:25Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -15912,13 +15912,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:40:20Z",
+            "fetched_at": "2026-12-04T15:16:28Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -16680,7 +16680,7 @@
         "defaults": {
           "growth": -0.029306991503736307,
           "margin": 0.06819652547462501,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -17666,13 +17666,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:40:23Z",
+            "fetched_at": "2026-12-04T15:16:32Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -18354,7 +18354,7 @@
         "defaults": {
           "growth": 0.2,
           "margin": 0.14866628850787125,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -18927,13 +18927,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:40:26Z",
+            "fetched_at": "2026-12-04T15:16:36Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -20637,13 +20637,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:41:07Z",
+            "fetched_at": "2026-12-04T15:17:25Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -21275,7 +21275,7 @@
         "defaults": {
           "growth": 0.15851068919677527,
           "margin": 0.22422754287702262,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -22537,13 +22537,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:41:11Z",
+            "fetched_at": "2026-12-04T15:17:30Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -23196,7 +23196,7 @@
         "defaults": {
           "growth": 0.16416373770724607,
           "margin": 0.5410235720444536,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -24001,13 +24001,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:41:15Z",
+            "fetched_at": "2026-12-04T15:17:34Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -24650,7 +24650,7 @@
         "defaults": {
           "growth": 0.147575,
           "margin": 0.4943289212470579,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -25873,13 +25873,13 @@
           "report_date": "2026-06-30"
         },
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:41:19Z",
+            "fetched_at": "2026-12-04T15:17:38Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "behind",
@@ -26512,7 +26512,7 @@
         "defaults": {
           "growth": -0.04962169429466367,
           "margin": 0.0723785532857947,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -27311,13 +27311,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:41:22Z",
+            "fetched_at": "2026-12-04T15:17:42Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -28017,7 +28017,7 @@
         "defaults": {
           "growth": 0.10143695387577888,
           "margin": 0.031308169446094075,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -28044,18 +28044,18 @@
       },
       "quality_flags": [],
       "shares_for_per_share": {
-        "value": 7933746241.0,
+        "value": 7918469898.0,
         "basis": "dei_cover",
-        "date": "2026-08-26",
-        "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/",
+        "date": "2026-11-25",
+        "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/",
         "reason": null
       },
       "model_inputs": {
         "current_shares": {
-          "value": 7933746241.0,
+          "value": 7918469898.0,
           "unit": "shares",
-          "date": "2026-08-26",
-          "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/",
+          "date": "2026-11-25",
+          "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/",
           "status": "reported",
           "reason": null
         },
@@ -28464,24 +28464,24 @@
         "basis": "10-Q",
         "reason": null,
         "quarter": {
-          "end": "2026-07-31",
+          "end": "2026-10-31",
           "fy": 2027,
-          "fp": "Q2",
+          "fp": "Q3",
           "fy_cover": 2027,
           "label_note": null,
           "form": "10-Q",
-          "filed": "2026-08-28",
-          "accession": "0000104169-26-000154",
-          "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+          "filed": "2026-11-30",
+          "accession": "0000104169-26-000174",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
         },
         "period": {
-          "start": "2025-08-01",
-          "end": "2026-07-31",
+          "start": "2025-11-01",
+          "end": "2026-10-31",
           "days": 365
         },
         "metrics": {
           "revenue": {
-            "value": 728466000000,
+            "value": 737454000000,
             "unit": "USD",
             "reason": null,
             "not_comparable": null,
@@ -28503,28 +28503,28 @@
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 361784000000,
+                "period_end": "2026-10-31",
+                "value": 548541000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 339731000000,
+                "period_end": "2025-10-31",
+                "value": 517500000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               }
             ]
           },
           "operating_income": {
-            "value": 32280000000,
+            "value": 33354000000,
             "unit": "USD",
             "reason": null,
             "not_comparable": null,
@@ -28546,28 +28546,28 @@
                 "concept": "OperatingIncomeLoss",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 16876000000,
+                "period_end": "2026-10-31",
+                "value": 24646000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "OperatingIncomeLoss",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 14421000000,
+                "period_end": "2025-10-31",
+                "value": 21117000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               }
             ]
           },
           "da": {
-            "value": 15093000000,
+            "value": 15504000000,
             "unit": "USD",
             "reason": null,
             "not_comparable": null,
@@ -28589,28 +28589,28 @@
                 "concept": "DepreciationAmortizationAndAccretionNet",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 7746000000,
+                "period_end": "2026-10-31",
+                "value": 11763000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "DepreciationAmortizationAndAccretionNet",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 6856000000,
+                "period_end": "2025-10-31",
+                "value": 10462000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               }
             ]
           },
           "ebitda": {
-            "value": 47373000000,
+            "value": 48858000000,
             "unit": "USD",
             "reason": null,
             "not_comparable": null,
@@ -28632,23 +28632,23 @@
                 "concept": "OperatingIncomeLoss",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 16876000000,
+                "period_end": "2026-10-31",
+                "value": 24646000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "OperatingIncomeLoss",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 14421000000,
+                "period_end": "2025-10-31",
+                "value": 21117000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "DepreciationAmortizationAndAccretionNet",
@@ -28665,28 +28665,28 @@
                 "concept": "DepreciationAmortizationAndAccretionNet",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 7746000000,
+                "period_end": "2026-10-31",
+                "value": 11763000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "DepreciationAmortizationAndAccretionNet",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 6856000000,
+                "period_end": "2025-10-31",
+                "value": 10462000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               }
             ]
           },
           "cfo": {
-            "value": 42923000000,
+            "value": 43549000000,
             "unit": "USD",
             "reason": null,
             "not_comparable": null,
@@ -28708,28 +28708,28 @@
                 "concept": "NetCashProvidedByUsedInOperatingActivities",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 19710000000,
+                "period_end": "2026-10-31",
+                "value": 29436000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "NetCashProvidedByUsedInOperatingActivities",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 18352000000,
+                "period_end": "2025-10-31",
+                "value": 27452000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               }
             ]
           },
           "capex": {
-            "value": 29414000000,
+            "value": 30636000000,
             "unit": "USD",
             "reason": null,
             "not_comparable": null,
@@ -28751,28 +28751,28 @@
                 "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 14181000000,
+                "period_end": "2026-10-31",
+                "value": 22621000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 11409000000,
+                "period_end": "2025-10-31",
+                "value": 18627000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               }
             ]
           },
           "fcf": {
-            "value": 13509000000,
+            "value": 12913000000,
             "unit": "USD",
             "reason": null,
             "not_comparable": null,
@@ -28794,23 +28794,23 @@
                 "concept": "NetCashProvidedByUsedInOperatingActivities",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 19710000000,
+                "period_end": "2026-10-31",
+                "value": 29436000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "NetCashProvidedByUsedInOperatingActivities",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 18352000000,
+                "period_end": "2025-10-31",
+                "value": 27452000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
@@ -28827,28 +28827,28 @@
                 "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 14181000000,
+                "period_end": "2026-10-31",
+                "value": 22621000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 11409000000,
+                "period_end": "2025-10-31",
+                "value": 18627000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               }
             ]
           },
           "net_income": {
-            "value": 22076000000,
+            "value": 20878000000,
             "unit": "USD",
             "reason": null,
             "not_comparable": null,
@@ -28870,28 +28870,28 @@
                 "concept": "NetIncomeLoss",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 11696000000,
+                "period_end": "2026-10-31",
+                "value": 16641000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "NetIncomeLoss",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 11513000000,
+                "period_end": "2025-10-31",
+                "value": 17656000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               }
             ]
           },
           "operating_margin": {
-            "value": 0.04431229460263073,
+            "value": 0.04522858374895248,
             "unit": "ratio",
             "reason": null,
             "not_comparable": null,
@@ -28913,23 +28913,23 @@
                 "concept": "OperatingIncomeLoss",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 16876000000,
+                "period_end": "2026-10-31",
+                "value": 24646000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "OperatingIncomeLoss",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 14421000000,
+                "period_end": "2025-10-31",
+                "value": 21117000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
@@ -28946,28 +28946,28 @@
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 361784000000,
+                "period_end": "2026-10-31",
+                "value": 548541000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 339731000000,
+                "period_end": "2025-10-31",
+                "value": 517500000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               }
             ]
           },
           "ebitda_margin": {
-            "value": 0.06503117509945557,
+            "value": 0.066252267938068,
             "unit": "ratio",
             "reason": null,
             "not_comparable": null,
@@ -28989,23 +28989,23 @@
                 "concept": "OperatingIncomeLoss",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 16876000000,
+                "period_end": "2026-10-31",
+                "value": 24646000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "OperatingIncomeLoss",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 14421000000,
+                "period_end": "2025-10-31",
+                "value": 21117000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "DepreciationAmortizationAndAccretionNet",
@@ -29022,23 +29022,23 @@
                 "concept": "DepreciationAmortizationAndAccretionNet",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 7746000000,
+                "period_end": "2026-10-31",
+                "value": 11763000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "DepreciationAmortizationAndAccretionNet",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 6856000000,
+                "period_end": "2025-10-31",
+                "value": 10462000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
@@ -29055,28 +29055,28 @@
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 361784000000,
+                "period_end": "2026-10-31",
+                "value": 548541000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 339731000000,
+                "period_end": "2025-10-31",
+                "value": 517500000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               }
             ]
           },
           "fcf_margin": {
-            "value": 0.018544448196621394,
+            "value": 0.01751024470678849,
             "unit": "ratio",
             "reason": null,
             "not_comparable": null,
@@ -29098,23 +29098,23 @@
                 "concept": "NetCashProvidedByUsedInOperatingActivities",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 19710000000,
+                "period_end": "2026-10-31",
+                "value": 29436000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "NetCashProvidedByUsedInOperatingActivities",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 18352000000,
+                "period_end": "2025-10-31",
+                "value": 27452000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
@@ -29131,23 +29131,23 @@
                 "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 14181000000,
+                "period_end": "2026-10-31",
+                "value": 22621000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 11409000000,
+                "period_end": "2025-10-31",
+                "value": 18627000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
@@ -29164,28 +29164,28 @@
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 361784000000,
+                "period_end": "2026-10-31",
+                "value": 548541000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 339731000000,
+                "period_end": "2025-10-31",
+                "value": 517500000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               }
             ]
           },
           "capex_to_revenue": {
-            "value": 0.04037799979683335,
+            "value": 0.04154293013530336,
             "unit": "ratio",
             "reason": null,
             "not_comparable": null,
@@ -29207,23 +29207,23 @@
                 "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 14181000000,
+                "period_end": "2026-10-31",
+                "value": 22621000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 11409000000,
+                "period_end": "2025-10-31",
+                "value": 18627000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
@@ -29240,72 +29240,72 @@
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 361784000000,
+                "period_end": "2026-10-31",
+                "value": 548541000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               },
               {
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 339731000000,
+                "period_end": "2025-10-31",
+                "value": 517500000000,
                 "form": "10-Q",
-                "accession": "0000104169-26-000154",
-                "filed": "2026-08-28",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+                "accession": "0000104169-26-000174",
+                "filed": "2026-11-30",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
               }
             ]
           }
         },
         "quarter_revenue": {
-          "value": 186100000000,
-          "prior": 175750000000,
-          "growth": 0.058890469416785204,
-          "start": "2026-05-01",
-          "end": "2026-07-31",
+          "value": 186757000000,
+          "prior": 177769000000,
+          "growth": 0.05055999639982224,
+          "start": "2026-08-01",
+          "end": "2026-10-31",
           "days": 92,
-          "prior_start": "2025-05-01",
-          "prior_end": "2025-07-31",
+          "prior_start": "2025-08-01",
+          "prior_end": "2025-10-31",
           "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
           "inputs": [
             {
               "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
               "role": "quarter",
-              "period_start": "2026-05-01",
-              "period_end": "2026-07-31",
-              "value": 186100000000,
+              "period_start": "2026-08-01",
+              "period_end": "2026-10-31",
+              "value": 186757000000,
               "form": "10-Q",
-              "accession": "0000104169-26-000154",
-              "filed": "2026-08-28",
-              "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+              "accession": "0000104169-26-000174",
+              "filed": "2026-11-30",
+              "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
             },
             {
               "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
               "role": "same quarter a year earlier",
-              "period_start": "2025-05-01",
-              "period_end": "2025-07-31",
-              "value": 175750000000,
+              "period_start": "2025-08-01",
+              "period_end": "2025-10-31",
+              "value": 177769000000,
               "form": "10-Q",
-              "accession": "0000104169-26-000154",
-              "filed": "2026-08-28",
-              "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/"
+              "accession": "0000104169-26-000174",
+              "filed": "2026-11-30",
+              "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
             }
           ],
           "reason": null
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:41:25Z",
+            "fetched_at": "2026-12-04T15:17:46Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -29315,17 +29315,17 @@
             "text": "No newer 10-Q or 10-K is in our SEC filing list than the report behind these figures."
           },
           "expected_report": {
-            "form": "10-Q",
-            "period_end": "2026-10-31",
-            "deadline_days": 40,
+            "form": "10-K",
+            "period_end": "2027-01-31",
+            "deadline_days": 60,
             "grace_days": 5,
-            "due": "2026-12-15",
+            "due": "2027-04-06",
             "after_form": "10-Q",
-            "after_report_date": "2026-07-31",
+            "after_report_date": "2026-10-31",
             "calendar": "month end",
             "reason": null,
             "state": "not_due",
-            "text": "Next report expected: the 10-Q for the period to 31 Oct 2026, due by 15 Dec 2026."
+            "text": "Next report expected: the 10-K for the period to 31 Jan 2027, due by 6 Apr 2027."
           }
         }
       },
@@ -30003,7 +30003,7 @@
         "defaults": {
           "growth": 0.04725456534694858,
           "margin": 0.023604795445335596,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -31285,13 +31285,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:41:29Z",
+            "fetched_at": "2026-12-04T15:17:51Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -31979,7 +31979,7 @@
         "defaults": {
           "growth": 0.03240467921310982,
           "margin": 0.08793570788154091,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -32778,13 +32778,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:41:33Z",
+            "fetched_at": "2026-12-04T15:17:55Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -33481,7 +33481,7 @@
         "defaults": {
           "growth": 0.2,
           "margin": 0.4433830502190028,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -34696,13 +34696,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:41:37Z",
+            "fetched_at": "2026-12-04T15:18:00Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -35421,7 +35421,7 @@
         "defaults": {
           "growth": 0.06048119251078011,
           "margin": 0.21760460029632364,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -35998,13 +35998,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:41:41Z",
+            "fetched_at": "2026-12-04T15:18:05Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -37733,13 +37733,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:41:57Z",
+            "fetched_at": "2026-12-04T15:18:25Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -39700,13 +39700,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:42:01Z",
+            "fetched_at": "2026-12-04T15:18:29Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -40453,7 +40453,7 @@
         "defaults": {
           "growth": 0.03260405296378909,
           "margin": 0.18202290074579697,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -41836,13 +41836,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:42:06Z",
+            "fetched_at": "2026-12-04T15:18:35Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -42585,7 +42585,7 @@
         "defaults": {
           "growth": 0.08566762523520431,
           "margin": 0.32165318470759796,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -43869,13 +43869,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:42:09Z",
+            "fetched_at": "2026-12-04T15:18:38Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -44693,7 +44693,7 @@
         "defaults": {
           "growth": 0.018699135164998618,
           "margin": 0.13879992388339546,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -45977,13 +45977,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:42:14Z",
+            "fetched_at": "2026-12-04T15:18:43Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -47753,13 +47753,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:42:16Z",
+            "fetched_at": "2026-12-04T15:18:46Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -48439,7 +48439,7 @@
         "defaults": {
           "growth": 0.1177498499664631,
           "margin": 0.220848328085882,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -49721,13 +49721,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:42:21Z",
+            "fetched_at": "2026-12-04T15:18:53Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -50435,7 +50435,7 @@
         "defaults": {
           "growth": 0.07312952109403875,
           "margin": 0.2936936417500469,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -51034,13 +51034,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:42:25Z",
+            "fetched_at": "2026-12-04T15:18:57Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -52839,13 +52839,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:42:29Z",
+            "fetched_at": "2026-12-04T15:19:02Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -54554,13 +54554,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:42:34Z",
+            "fetched_at": "2026-12-04T15:19:09Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -55751,13 +55751,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:42:39Z",
+            "fetched_at": "2026-12-04T15:19:16Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -57399,13 +57399,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:42:49Z",
+            "fetched_at": "2026-12-04T15:19:28Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -58216,7 +58216,7 @@
         "defaults": {
           "growth": -0.04643924431530293,
           "margin": 0.09413551678102396,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -59301,13 +59301,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:42:53Z",
+            "fetched_at": "2026-12-04T15:19:33Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -61424,13 +61424,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:42:57Z",
+            "fetched_at": "2026-12-04T15:19:37Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -62141,7 +62141,7 @@
         "defaults": {
           "growth": 0.0566865315852205,
           "margin": 0.17539504707152015,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -62728,13 +62728,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:43:02Z",
+            "fetched_at": "2026-12-04T15:19:42Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -64443,13 +64443,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:43:07Z",
+            "fetched_at": "2026-12-04T15:19:48Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -65147,7 +65147,7 @@
         "defaults": {
           "growth": 0.029722769277382214,
           "margin": 0.1555638375145394,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -65720,13 +65720,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:43:09Z",
+            "fetched_at": "2026-12-04T15:19:51Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -66740,13 +66740,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:43:39Z",
+            "fetched_at": "2026-12-04T15:20:32Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -68461,13 +68461,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:44:03Z",
+            "fetched_at": "2026-12-04T15:21:05Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -70150,13 +70150,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:44:07Z",
+            "fetched_at": "2026-12-04T15:21:10Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -70837,7 +70837,7 @@
         "defaults": {
           "growth": 0.027072979335600315,
           "margin": 0.20162473346716553,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -71793,13 +71793,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:44:13Z",
+            "fetched_at": "2026-12-04T15:21:17Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -72508,7 +72508,7 @@
         "defaults": {
           "growth": 0.01313738935294851,
           "margin": 0.20821683161495158,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -73790,13 +73790,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:44:18Z",
+            "fetched_at": "2026-12-04T15:21:22Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -75514,13 +75514,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:44:22Z",
+            "fetched_at": "2026-12-04T15:21:28Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -76181,18 +76181,18 @@
       },
       "quality_flags": [],
       "shares_for_per_share": {
-        "value": 823000000.0,
+        "value": 796000000.0,
         "basis": "dei_cover",
-        "date": "2026-08-20",
-        "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/",
+        "date": "2026-11-27",
+        "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/",
         "reason": null
       },
       "model_inputs": {
         "current_shares": {
-          "value": 823000000.0,
+          "value": 796000000.0,
           "unit": "shares",
-          "date": "2026-08-20",
-          "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/",
+          "date": "2026-11-27",
+          "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/",
           "status": "reported",
           "reason": null
         },
@@ -76601,24 +76601,24 @@
         "basis": "10-Q",
         "reason": null,
         "quarter": {
-          "end": "2026-07-31",
+          "end": "2026-10-31",
           "fy": 2027,
-          "fp": "Q2",
+          "fp": "Q3",
           "fy_cover": 2027,
           "label_note": null,
           "form": "10-Q",
-          "filed": "2026-08-27",
-          "accession": "0001108524-26-000190",
-          "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+          "filed": "2026-12-03",
+          "accession": "0001108524-26-000260",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
         },
         "period": {
-          "start": "2025-08-01",
-          "end": "2026-07-31",
+          "start": "2025-11-01",
+          "end": "2026-10-31",
           "days": 365
         },
         "metrics": {
           "revenue": {
-            "value": 43938000000,
+            "value": 45309000000,
             "unit": "USD",
             "reason": null,
             "not_comparable": null,
@@ -76640,28 +76640,28 @@
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 22478000000,
+                "period_end": "2026-10-31",
+                "value": 34108000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 20065000000,
+                "period_end": "2025-10-31",
+                "value": 30324000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               }
             ]
           },
           "operating_income": {
-            "value": 8735000000,
+            "value": 9204000000,
             "unit": "USD",
             "reason": null,
             "not_comparable": null,
@@ -76683,28 +76683,28 @@
                 "concept": "OperatingIncomeLoss",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 4678000000,
+                "period_end": "2026-10-31",
+                "value": 7335000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "OperatingIncomeLoss",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 4274000000,
+                "period_end": "2025-10-31",
+                "value": 6462000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               }
             ]
           },
           "da": {
-            "value": 3922000000,
+            "value": 3996000000,
             "unit": "USD",
             "reason": null,
             "not_comparable": null,
@@ -76726,28 +76726,28 @@
                 "concept": "DepreciationAndAmortization",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 1951000000,
+                "period_end": "2026-10-31",
+                "value": 2876000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "DepreciationAndAmortization",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 1660000000,
+                "period_end": "2025-10-31",
+                "value": 2511000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               }
             ]
           },
           "ebitda": {
-            "value": 12657000000,
+            "value": 13200000000,
             "unit": "USD",
             "reason": null,
             "not_comparable": null,
@@ -76769,23 +76769,23 @@
                 "concept": "OperatingIncomeLoss",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 4678000000,
+                "period_end": "2026-10-31",
+                "value": 7335000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "OperatingIncomeLoss",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 4274000000,
+                "period_end": "2025-10-31",
+                "value": 6462000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "DepreciationAndAmortization",
@@ -76802,28 +76802,28 @@
                 "concept": "DepreciationAndAmortization",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 1951000000,
+                "period_end": "2026-10-31",
+                "value": 2876000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "DepreciationAndAmortization",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 1660000000,
+                "period_end": "2025-10-31",
+                "value": 2511000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               }
             ]
           },
           "cfo": {
-            "value": 15750000000,
+            "value": 15068000000,
             "unit": "USD",
             "reason": null,
             "not_comparable": null,
@@ -76845,28 +76845,28 @@
                 "concept": "NetCashProvidedByUsedInOperatingActivities",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 7970000000,
+                "period_end": "2026-10-31",
+                "value": 9604000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "NetCashProvidedByUsedInOperatingActivities",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 7216000000,
+                "period_end": "2025-10-31",
+                "value": 9532000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               }
             ]
           },
           "capex": {
-            "value": 596000000,
+            "value": 625000000,
             "unit": "USD",
             "reason": null,
             "not_comparable": null,
@@ -76888,28 +76888,28 @@
                 "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 316000000,
+                "period_end": "2026-10-31",
+                "value": 484000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 314000000,
+                "period_end": "2025-10-31",
+                "value": 453000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               }
             ]
           },
           "fcf": {
-            "value": 15154000000,
+            "value": 14443000000,
             "unit": "USD",
             "reason": null,
             "not_comparable": null,
@@ -76931,23 +76931,23 @@
                 "concept": "NetCashProvidedByUsedInOperatingActivities",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 7970000000,
+                "period_end": "2026-10-31",
+                "value": 9604000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "NetCashProvidedByUsedInOperatingActivities",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 7216000000,
+                "period_end": "2025-10-31",
+                "value": 9532000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
@@ -76964,28 +76964,28 @@
                 "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 316000000,
+                "period_end": "2026-10-31",
+                "value": 484000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 314000000,
+                "period_end": "2025-10-31",
+                "value": 453000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               }
             ]
           },
           "net_income": {
-            "value": 9662000000,
+            "value": 9610000000,
             "unit": "USD",
             "reason": null,
             "not_comparable": null,
@@ -77007,28 +77007,28 @@
                 "concept": "NetIncomeLoss",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 5633000000,
+                "period_end": "2026-10-31",
+                "value": 7667000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "NetIncomeLoss",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 3428000000,
+                "period_end": "2025-10-31",
+                "value": 5514000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               }
             ]
           },
           "operating_margin": {
-            "value": 0.1988028585734444,
+            "value": 0.20313844931470568,
             "unit": "ratio",
             "reason": null,
             "not_comparable": null,
@@ -77050,23 +77050,23 @@
                 "concept": "OperatingIncomeLoss",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 4678000000,
+                "period_end": "2026-10-31",
+                "value": 7335000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "OperatingIncomeLoss",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 4274000000,
+                "period_end": "2025-10-31",
+                "value": 6462000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
@@ -77083,28 +77083,28 @@
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 22478000000,
+                "period_end": "2026-10-31",
+                "value": 34108000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 20065000000,
+                "period_end": "2025-10-31",
+                "value": 30324000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               }
             ]
           },
           "ebitda_margin": {
-            "value": 0.2880650006827803,
+            "value": 0.29133284777858703,
             "unit": "ratio",
             "reason": null,
             "not_comparable": null,
@@ -77126,23 +77126,23 @@
                 "concept": "OperatingIncomeLoss",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 4678000000,
+                "period_end": "2026-10-31",
+                "value": 7335000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "OperatingIncomeLoss",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 4274000000,
+                "period_end": "2025-10-31",
+                "value": 6462000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "DepreciationAndAmortization",
@@ -77159,23 +77159,23 @@
                 "concept": "DepreciationAndAmortization",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 1951000000,
+                "period_end": "2026-10-31",
+                "value": 2876000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "DepreciationAndAmortization",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 1660000000,
+                "period_end": "2025-10-31",
+                "value": 2511000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
@@ -77192,28 +77192,28 @@
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 22478000000,
+                "period_end": "2026-10-31",
+                "value": 34108000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 20065000000,
+                "period_end": "2025-10-31",
+                "value": 30324000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               }
             ]
           },
           "fcf_margin": {
-            "value": 0.34489507943010606,
+            "value": 0.31876669094440396,
             "unit": "ratio",
             "reason": null,
             "not_comparable": null,
@@ -77235,23 +77235,23 @@
                 "concept": "NetCashProvidedByUsedInOperatingActivities",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 7970000000,
+                "period_end": "2026-10-31",
+                "value": 9604000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "NetCashProvidedByUsedInOperatingActivities",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 7216000000,
+                "period_end": "2025-10-31",
+                "value": 9532000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
@@ -77268,23 +77268,23 @@
                 "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 316000000,
+                "period_end": "2026-10-31",
+                "value": 484000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 314000000,
+                "period_end": "2025-10-31",
+                "value": 453000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
@@ -77301,28 +77301,28 @@
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 22478000000,
+                "period_end": "2026-10-31",
+                "value": 34108000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 20065000000,
+                "period_end": "2025-10-31",
+                "value": 30324000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               }
             ]
           },
           "capex_to_revenue": {
-            "value": 0.013564568255268788,
+            "value": 0.013794168928910371,
             "unit": "ratio",
             "reason": null,
             "not_comparable": null,
@@ -77344,23 +77344,23 @@
                 "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 316000000,
+                "period_end": "2026-10-31",
+                "value": 484000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 314000000,
+                "period_end": "2025-10-31",
+                "value": 453000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
@@ -77377,72 +77377,72 @@
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
                 "role": "year to date",
                 "period_start": "2026-02-01",
-                "period_end": "2026-07-31",
-                "value": 22478000000,
+                "period_end": "2026-10-31",
+                "value": 34108000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               },
               {
                 "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
                 "role": "last year's year to date",
                 "period_start": "2025-02-01",
-                "period_end": "2025-07-31",
-                "value": 20065000000,
+                "period_end": "2025-10-31",
+                "value": 30324000000,
                 "form": "10-Q",
-                "accession": "0001108524-26-000190",
-                "filed": "2026-08-27",
-                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+                "accession": "0001108524-26-000260",
+                "filed": "2026-12-03",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
               }
             ]
           }
         },
         "quarter_revenue": {
-          "value": 11345000000,
-          "prior": 10236000000,
-          "growth": 0.10834310277452129,
-          "start": "2026-05-01",
-          "end": "2026-07-31",
+          "value": 11630000000,
+          "prior": 10259000000,
+          "growth": 0.13363875621405594,
+          "start": "2026-08-01",
+          "end": "2026-10-31",
           "days": 92,
-          "prior_start": "2025-05-01",
-          "prior_end": "2025-07-31",
+          "prior_start": "2025-08-01",
+          "prior_end": "2025-10-31",
           "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
           "inputs": [
             {
               "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
               "role": "quarter",
-              "period_start": "2026-05-01",
-              "period_end": "2026-07-31",
-              "value": 11345000000,
+              "period_start": "2026-08-01",
+              "period_end": "2026-10-31",
+              "value": 11630000000,
               "form": "10-Q",
-              "accession": "0001108524-26-000190",
-              "filed": "2026-08-27",
-              "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+              "accession": "0001108524-26-000260",
+              "filed": "2026-12-03",
+              "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
             },
             {
               "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
               "role": "same quarter a year earlier",
-              "period_start": "2025-05-01",
-              "period_end": "2025-07-31",
-              "value": 10236000000,
+              "period_start": "2025-08-01",
+              "period_end": "2025-10-31",
+              "value": 10259000000,
               "form": "10-Q",
-              "accession": "0001108524-26-000190",
-              "filed": "2026-08-27",
-              "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/"
+              "accession": "0001108524-26-000260",
+              "filed": "2026-12-03",
+              "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
             }
           ],
           "reason": null
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:44:26Z",
+            "fetched_at": "2026-12-04T15:21:33Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -77452,17 +77452,17 @@
             "text": "No newer 10-Q or 10-K is in our SEC filing list than the report behind these figures."
           },
           "expected_report": {
-            "form": "10-Q",
-            "period_end": "2026-10-31",
-            "deadline_days": 40,
+            "form": "10-K",
+            "period_end": "2027-01-31",
+            "deadline_days": 60,
             "grace_days": 5,
-            "due": "2026-12-15",
+            "due": "2027-04-06",
             "after_form": "10-Q",
-            "after_report_date": "2026-07-31",
+            "after_report_date": "2026-10-31",
             "calendar": "month end",
             "reason": null,
             "state": "not_due",
-            "text": "Next report expected: the 10-Q for the period to 31 Oct 2026, due by 15 Dec 2026."
+            "text": "Next report expected: the 10-K for the period to 31 Jan 2027, due by 6 Apr 2027."
           }
         }
       },
@@ -78092,7 +78092,7 @@
         "defaults": {
           "growth": 0.09579100145137881,
           "margin": 0.35293892005929406,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -79374,13 +79374,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:44:33Z",
+            "fetched_at": "2026-12-04T15:21:40Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -80087,7 +80087,7 @@
         "defaults": {
           "growth": 0.13049037785307846,
           "margin": 0.17410794635961138,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -81373,13 +81373,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:44:37Z",
+            "fetched_at": "2026-12-04T15:21:47Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -83308,13 +83308,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:44:40Z",
+            "fetched_at": "2026-12-04T15:21:50Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -83939,7 +83939,7 @@
         "defaults": {
           "growth": 0.1338725304351489,
           "margin": 0.3851105432181624,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -85225,13 +85225,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:44:44Z",
+            "fetched_at": "2026-12-04T15:21:55Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -85849,7 +85849,7 @@
         "defaults": {
           "growth": 0.025247054633943673,
           "margin": 0.1832596439055562,
-          "rate": 0.0994,
+          "rate": 0.1008,
           "terminal": 0.025
         }
       }
@@ -87137,13 +87137,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-11-30T19:44:56Z",
+          "checked_at": "2026-12-04T15:22:10Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-11-30T19:44:51Z",
+            "fetched_at": "2026-12-04T15:22:02Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 30 Nov 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 4 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
