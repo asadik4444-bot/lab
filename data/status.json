@@ -1,54 +1,54 @@
 {
   "schema_version": 2,
   "run": {
-    "built_at": "2026-12-05T16:06:23Z",
+    "built_at": "2026-12-06T16:08:46Z",
     "git_commit": "e104f43a7a24a92afc3f1607dea14b91aa26c214",
-    "github_run_id": "47538451095"
+    "github_run_id": "47669503071"
   },
   "sources": [
     {
       "id": "universe",
       "label": "US company universe (SEC)",
-      "newest_data": "2026-12-05",
-      "checked_at": "2026-12-05T16:06:23Z",
+      "newest_data": "2026-12-06",
+      "checked_at": "2026-12-06T16:08:46Z",
       "state": "fresh",
       "stale_series": [],
-      "fresh_until": "2026-12-14T00:00:00Z"
+      "fresh_until": "2026-12-15T00:00:00Z"
     },
     {
       "id": "fundamentals",
       "label": "Company fundamentals (SEC filings)",
-      "newest_data": "2026-12-05",
-      "checked_at": "2026-12-05T16:06:23Z",
+      "newest_data": "2026-12-06",
+      "checked_at": "2026-12-06T16:08:46Z",
       "state": "fresh",
       "stale_series": [],
-      "fresh_until": "2026-12-14T00:00:00Z",
+      "fresh_until": "2026-12-15T00:00:00Z",
       "newest_filing": "2026-12-03"
     },
     {
       "id": "valuation",
       "label": "Valuation inputs (SEC filings)",
-      "newest_data": "2026-12-05",
-      "checked_at": "2026-12-05T16:06:23Z",
+      "newest_data": "2026-12-06",
+      "checked_at": "2026-12-06T16:08:46Z",
       "state": "fresh",
       "stale_series": [],
-      "fresh_until": "2026-12-14T00:00:00Z",
+      "fresh_until": "2026-12-15T00:00:00Z",
       "newest_filing": "2026-11-05"
     },
     {
       "id": "deals",
       "label": "Deal filings, PE sponsors, Form D (SEC)",
-      "newest_data": "2026-12-05",
-      "checked_at": "2026-12-05T16:06:23Z",
+      "newest_data": "2026-12-06",
+      "checked_at": "2026-12-06T16:08:46Z",
       "state": "fresh",
       "stale_series": [],
-      "fresh_until": "2026-12-14T00:00:00Z"
+      "fresh_until": "2026-12-15T00:00:00Z"
     },
     {
       "id": "macro_daily",
       "label": "Macro series, daily",
-      "newest_data": "2026-12-05",
-      "checked_at": "2026-12-05T16:06:23Z",
+      "newest_data": "2026-12-06",
+      "checked_at": "2026-12-06T16:08:46Z",
       "state": "fresh",
       "stale_series": [],
       "fresh_until": "2026-12-10T00:00:00Z"
@@ -57,7 +57,7 @@
       "id": "macro_monthly",
       "label": "Macro series, monthly",
       "newest_data": "2026-11-30",
-      "checked_at": "2026-12-05T16:06:23Z",
+      "checked_at": "2026-12-06T16:08:46Z",
       "state": "fresh",
       "stale_series": [],
       "fresh_until": "2026-12-11T00:00:00Z"
@@ -65,8 +65,8 @@
     {
       "id": "macro_quarterly",
       "label": "Macro series, quarterly",
-      "newest_data": "2026-12-05",
-      "checked_at": "2026-12-05T16:06:23Z",
+      "newest_data": "2026-12-06",
+      "checked_at": "2026-12-06T16:08:46Z",
       "state": "fresh",
       "stale_series": [],
       "fresh_until": "2026-12-11T00:00:00Z"
@@ -75,7 +75,7 @@
       "id": "macro_annual",
       "label": "Macro series, annual",
       "newest_data": "2025-12-31",
-      "checked_at": "2026-12-05T16:06:23Z",
+      "checked_at": "2026-12-06T16:08:46Z",
       "state": "fresh",
       "stale_series": [],
       "fresh_until": "2026-12-11T00:00:00Z"
@@ -84,32 +84,32 @@
   "rooms": [
     {
       "file": "company_room.json",
-      "sha256": "7acd0503b8a2fb7b9f5d7951da69e64b9dbcbc2b5804b52eba0748eb2b448cd5",
+      "sha256": "daf5a6e3235f6f47d0f290e1bd91404a343f8de1b2d5b06ac6c820c5e13d8db8",
       "bytes": 3302422
     },
     {
       "file": "deals_room.json",
-      "sha256": "f12426c837680f419fe8c628f57827fe1f3c4bfbc4b3a7348075b08a0f7978b7",
+      "sha256": "6f6e31555b589599c1d75fbe8f38f0e5e8636e04663e4a5c75347831489fe592",
       "bytes": 13800
     },
     {
       "file": "macro_room.json",
-      "sha256": "32540e5fc5ee34bb918b691bab82785da36a801dd8f6dbc3324b76495f999ff9",
+      "sha256": "ec8645965341c55d4acad16e2924c4a7e846d48ab8866e943861944e2b1235b3",
       "bytes": 83478
     },
     {
       "file": "markets.json",
-      "sha256": "2ce200a0bfe5a12199dd45633474b6a0d6b455645f58cac862fa28a52e098a99",
+      "sha256": "790a62ad14259a944ff4863740cca843a869155bc272494b077acacdce7f78a9",
       "bytes": 214276
     },
     {
       "file": "today.json",
-      "sha256": "6e70f69d924a2280cbcf18de9bcc60ebf68fddefda43d48e0eb3fe93f6a1f53b",
+      "sha256": "ecdef8a2279ccdd8bb879686d42d2f9aad05803dc092c9d511ccc6c19de50f40",
       "bytes": 1038
     }
   ],
   "company_freshness": {
-    "checked_at": "2026-12-05T16:00:47Z",
+    "checked_at": "2026-12-06T16:03:03Z",
     "companies": 50,
     "filing_list_unconfirmed": 0,
     "newer_report": 1,
