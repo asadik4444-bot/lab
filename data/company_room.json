@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
   "private": false,
-  "universe_as_of": "2026-12-06",
+  "universe_as_of": "2026-12-07",
   "rank_basis": "public_float_unverified",
-  "fundamentals_built": "2026-12-06 16:03 UTC",
-  "valuation_built": "2026-12-06 16:03 UTC",
+  "fundamentals_built": "2026-12-07 20:10 UTC",
+  "valuation_built": "2026-12-07 20:10 UTC",
   "defaults": {
     "erp": 0.05,
     "terminal_growth": 0.025,
@@ -15,7 +15,7 @@
     "ust10y": {
       "value": 0.0508,
       "date": "2026-12-03",
-      "credit": "Source: U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates (10 Yr), accessed 2026-12-06"
+      "credit": "Source: U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates (10 Yr), accessed 2026-12-07"
     },
     "discount_rate": 0.1008,
     "discount_rate_text": "US 10-year Treasury 5.08% on 3 December 2026 is the risk-free reference. Company WACC also uses your beta, equity risk premium, borrowing cost, tax rate, and equity/debt weights"
@@ -34,7 +34,7 @@
     }
   },
   "freshness_summary": {
-    "checked_at": "2026-12-06T16:03:03Z",
+    "checked_at": "2026-12-07T20:10:50Z",
     "companies": 50,
     "filing_list_unconfirmed": 0,
     "newer_report": 1,
@@ -1337,13 +1337,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:56:54Z",
+            "fetched_at": "2026-12-07T20:04:40Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -2848,13 +2848,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:56:58Z",
+            "fetched_at": "2026-12-07T20:04:43Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -4928,13 +4928,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:57:01Z",
+            "fetched_at": "2026-12-07T20:04:46Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -6940,13 +6940,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:57:06Z",
+            "fetched_at": "2026-12-07T20:04:51Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -8944,13 +8944,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:57:11Z",
+            "fetched_at": "2026-12-07T20:04:56Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -10921,13 +10921,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:57:14Z",
+            "fetched_at": "2026-12-07T20:05:00Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -12938,13 +12938,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:57:17Z",
+            "fetched_at": "2026-12-07T20:05:03Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -14205,13 +14205,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:57:20Z",
+            "fetched_at": "2026-12-07T20:05:06Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -15912,13 +15912,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:57:23Z",
+            "fetched_at": "2026-12-07T20:05:09Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -17666,13 +17666,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:57:26Z",
+            "fetched_at": "2026-12-07T20:05:12Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -18927,13 +18927,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:57:30Z",
+            "fetched_at": "2026-12-07T20:05:17Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -20637,13 +20637,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:58:20Z",
+            "fetched_at": "2026-12-07T20:06:08Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -22537,13 +22537,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:58:25Z",
+            "fetched_at": "2026-12-07T20:06:13Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -24001,13 +24001,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:58:30Z",
+            "fetched_at": "2026-12-07T20:06:18Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -25873,13 +25873,13 @@
           "report_date": "2026-06-30"
         },
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:58:33Z",
+            "fetched_at": "2026-12-07T20:06:22Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "behind",
@@ -27311,13 +27311,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:58:37Z",
+            "fetched_at": "2026-12-07T20:06:26Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -29299,13 +29299,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:58:41Z",
+            "fetched_at": "2026-12-07T20:06:30Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -31285,13 +31285,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:58:47Z",
+            "fetched_at": "2026-12-07T20:06:35Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -32778,13 +32778,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:58:51Z",
+            "fetched_at": "2026-12-07T20:06:40Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -34696,13 +34696,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:58:56Z",
+            "fetched_at": "2026-12-07T20:06:44Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -35998,13 +35998,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:59:01Z",
+            "fetched_at": "2026-12-07T20:06:49Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -37733,13 +37733,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:59:21Z",
+            "fetched_at": "2026-12-07T20:07:10Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -39700,13 +39700,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:59:25Z",
+            "fetched_at": "2026-12-07T20:07:15Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -41836,13 +41836,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:59:31Z",
+            "fetched_at": "2026-12-07T20:07:20Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -43869,13 +43869,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:59:34Z",
+            "fetched_at": "2026-12-07T20:07:24Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -45977,13 +45977,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:59:39Z",
+            "fetched_at": "2026-12-07T20:07:29Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -47753,13 +47753,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:59:42Z",
+            "fetched_at": "2026-12-07T20:07:31Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -49721,13 +49721,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:59:49Z",
+            "fetched_at": "2026-12-07T20:07:38Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -51034,13 +51034,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:59:53Z",
+            "fetched_at": "2026-12-07T20:07:42Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -52839,13 +52839,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T15:59:58Z",
+            "fetched_at": "2026-12-07T20:07:47Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -54554,13 +54554,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T16:00:05Z",
+            "fetched_at": "2026-12-07T20:07:54Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -55751,13 +55751,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T16:00:12Z",
+            "fetched_at": "2026-12-07T20:08:01Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -57399,13 +57399,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T16:00:23Z",
+            "fetched_at": "2026-12-07T20:08:12Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -59301,13 +59301,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T16:00:28Z",
+            "fetched_at": "2026-12-07T20:08:17Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -61424,13 +61424,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T16:00:33Z",
+            "fetched_at": "2026-12-07T20:08:22Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -62728,13 +62728,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T16:00:38Z",
+            "fetched_at": "2026-12-07T20:08:27Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -64443,13 +64443,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T16:00:43Z",
+            "fetched_at": "2026-12-07T20:08:32Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -65720,13 +65720,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T16:00:47Z",
+            "fetched_at": "2026-12-07T20:08:35Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -66740,13 +66740,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T16:01:25Z",
+            "fetched_at": "2026-12-07T20:09:14Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -68461,13 +68461,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T16:01:58Z",
+            "fetched_at": "2026-12-07T20:09:46Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -70150,13 +70150,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T16:02:03Z",
+            "fetched_at": "2026-12-07T20:09:51Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -71793,13 +71793,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T16:02:10Z",
+            "fetched_at": "2026-12-07T20:09:58Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -73790,13 +73790,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T16:02:15Z",
+            "fetched_at": "2026-12-07T20:10:03Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -75514,13 +75514,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T16:02:21Z",
+            "fetched_at": "2026-12-07T20:10:09Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -77436,13 +77436,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T16:02:26Z",
+            "fetched_at": "2026-12-07T20:10:14Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -79374,13 +79374,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T16:02:34Z",
+            "fetched_at": "2026-12-07T20:10:22Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -81373,13 +81373,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T16:02:39Z",
+            "fetched_at": "2026-12-07T20:10:27Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -83308,13 +83308,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T16:02:43Z",
+            "fetched_at": "2026-12-07T20:10:30Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -85225,13 +85225,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T16:02:48Z",
+            "fetched_at": "2026-12-07T20:10:35Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",
@@ -87137,13 +87137,13 @@
         },
         "newer_filing": null,
         "freshness": {
-          "checked_at": "2026-12-06T16:03:03Z",
+          "checked_at": "2026-12-07T20:10:50Z",
           "filing_list": {
             "state": "confirmed",
-            "fetched_at": "2026-12-06T16:02:55Z",
+            "fetched_at": "2026-12-07T20:10:42Z",
             "age_days": 0,
             "limit_days": 3,
-            "text": "Our SEC filing list for this company was fetched on 6 Dec 2026, within 3 days of this build."
+            "text": "Our SEC filing list for this company was fetched on 7 Dec 2026, within 3 days of this build."
           },
           "newer_report": {
             "state": "none",

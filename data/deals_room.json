@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "as_of": "2026-12-06",
+  "as_of": "2026-12-07",
   "headline": {
     "text": "117 US public-company merger proxies and tender offers were filed from June to November 2026: about as many as the 121 in the same months a year earlier (SPACs excluded).",
     "last": 117,
@@ -184,10 +184,10 @@
   ],
   "window": [
     "2025-01-01",
-    "2026-12-06"
+    "2026-12-07"
   ],
   "amendments_skipped": {
-    "SC TO-T": 371
+    "SC TO-T": 372
   },
   "spac_filings": 106,
   "filings_total": 576,
