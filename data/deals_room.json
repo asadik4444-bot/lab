@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-08",
   "headline": {
     "text": "117 US public-company merger proxies and tender offers were filed from June to November 2026: about as many as the 121 in the same months a year earlier (SPACs excluded).",
     "last": 117,
@@ -176,7 +176,7 @@
     },
     {
       "month": "2026-12",
-      "proxies": 3,
+      "proxies": 5,
       "proxies_spac": 2,
       "tenders": 0,
       "tenders_spac": 0
@@ -184,14 +184,35 @@
   ],
   "window": [
     "2025-01-01",
-    "2026-12-07"
+    "2026-12-08"
   ],
   "amendments_skipped": {
     "SC TO-T": 372
   },
   "spac_filings": 106,
-  "filings_total": 576,
+  "filings_total": 578,
   "recent": [
+    {
+      "name": "Silence Therapeutics plc",
+      "tickers": [
+        "SLN",
+        "SLNCF"
+      ],
+      "form": "DEFM14A",
+      "form_label": "Merger proxies (DEFM14A)",
+      "file_date": "2026-12-08",
+      "url": "https://www.sec.gov/Archives/edgar/data/1479615/000119312526489943/"
+    },
+    {
+      "name": "VISTA GOLD CORP",
+      "tickers": [
+        "VGZ"
+      ],
+      "form": "DEFM14A",
+      "form_label": "Merger proxies (DEFM14A)",
+      "file_date": "2026-12-07",
+      "url": "https://www.sec.gov/Archives/edgar/data/783324/000110465926135282/"
+    },
     {
       "name": "GoPro, Inc.",
       "tickers": [
@@ -291,26 +312,6 @@
       "form_label": "Merger proxies (DEFM14A)",
       "file_date": "2026-11-16",
       "url": "https://www.sec.gov/Archives/edgar/data/813298/000119312526463667/"
-    },
-    {
-      "name": "Baldwin Insurance Group, Inc.",
-      "tickers": [
-        "BWIN"
-      ],
-      "form": "DEFM14A",
-      "form_label": "Merger proxies (DEFM14A)",
-      "file_date": "2026-11-16",
-      "url": "https://www.sec.gov/Archives/edgar/data/1781755/000114036126044248/"
-    },
-    {
-      "name": "PTC INC.",
-      "tickers": [
-        "PTC"
-      ],
-      "form": "DEFM14A",
-      "form_label": "Merger proxies (DEFM14A)",
-      "file_date": "2026-11-13",
-      "url": "https://www.sec.gov/Archives/edgar/data/857005/000114036126043760/"
     }
   ],
   "sponsors": [
