@@ -2,7 +2,7 @@
   "schema_version": 2,
   "as_of": "2026-12-31",
   "export": {
-    "exported_at": "2026-12-08T19:10:17.925005Z",
+    "exported_at": "2026-12-09T21:44:01.414044Z",
     "series": 30,
     "restricted_not_shown": 2
   },
@@ -23,9 +23,9 @@
   "spreads": [
     {
       "label": "US 2s10s (10y − 2y)",
-      "value": 0.21999999999999975,
+      "value": 0.13999999999999968,
       "unit": "pp",
-      "period": "2026-12-07",
+      "period": "2026-12-09",
       "inputs": [
         "us_treasury_2y",
         "us_treasury_10y"
@@ -33,9 +33,9 @@
     },
     {
       "label": "Euro AAA 2s10s (10y − 2y)",
-      "value": 0.25211206650000006,
+      "value": 0.24262927080000019,
       "unit": "pp",
-      "period": "2026-12-07",
+      "period": "2026-12-08",
       "inputs": [
         "ea_aaa_yield_2y",
         "ea_aaa_yield_10y"
@@ -59,13 +59,13 @@
       "unit": "PCPA",
       "frequency": "D",
       "latest": {
-        "period": "2026-12-08",
+        "period": "2026-12-09",
         "value": 2.5
       },
       "change_short": {
         "value": 0.0,
         "unit": "pp",
-        "from": "2026-11-08",
+        "from": "2026-11-09",
         "months": 1,
         "days": 30,
         "exact": true,
@@ -74,7 +74,7 @@
       "change_1y": {
         "value": 0.5,
         "unit": "pp",
-        "from": "2025-12-08",
+        "from": "2025-12-09",
         "months": 12,
         "days": 365,
         "exact": true
@@ -178,11 +178,11 @@
           "value": 2.5
         },
         {
-          "period": "2026-12-08",
+          "period": "2026-12-09",
           "value": 2.5
         }
       ],
-      "credit": "Source: ECB Data Portal, FM.D.U2.EUR.4F.KR.DFR.LEV, accessed 2026-12-08",
+      "credit": "Source: ECB Data Portal, FM.D.U2.EUR.4F.KR.DFR.LEV, accessed 2026-12-09",
       "source": "ecb"
     },
     {
@@ -194,24 +194,24 @@
       "unit": "PC",
       "frequency": "B",
       "latest": {
-        "period": "2026-12-07",
-        "value": 2.445
+        "period": "2026-12-08",
+        "value": 2.446
       },
       "change_short": {
-        "value": 0.0019999999999997797,
+        "value": 0.0030000000000001137,
         "unit": "pp",
         "from": "2026-11-06",
         "months": 1,
-        "days": 31,
+        "days": 32,
         "exact": true,
         "label": "vs 1 month earlier"
       },
       "change_1y": {
-        "value": 0.5159999999999998,
+        "value": 0.5160000000000002,
         "unit": "pp",
-        "from": "2025-12-05",
+        "from": "2025-12-08",
         "months": 12,
-        "days": 367,
+        "days": 365,
         "exact": true
       },
       "financing_sign": "lower_is_easier",
@@ -313,11 +313,11 @@
           "value": 2.445
         },
         {
-          "period": "2026-12-07",
-          "value": 2.445
+          "period": "2026-12-08",
+          "value": 2.446
         }
       ],
-      "credit": "Source: ECB Data Portal, EST.B.EU000A2X2A25.WT, accessed 2026-12-08",
+      "credit": "Source: ECB Data Portal, EST.B.EU000A2X2A25.WT, accessed 2026-12-09",
       "source": "ecb"
     },
     {
@@ -329,7 +329,7 @@
       "unit": "PC",
       "frequency": "B",
       "latest": {
-        "period": "2026-12-07",
+        "period": "2026-12-08",
         "value": 3.89
       },
       "change_short": {
@@ -337,16 +337,16 @@
         "unit": "pp",
         "from": "2026-11-06",
         "months": 1,
-        "days": 31,
+        "days": 32,
         "exact": true,
         "label": "vs 1 month earlier"
       },
       "change_1y": {
         "value": 0.0,
         "unit": "pp",
-        "from": "2025-12-05",
+        "from": "2025-12-08",
         "months": 12,
-        "days": 367,
+        "days": 365,
         "exact": true
       },
       "financing_sign": "lower_is_easier",
@@ -448,11 +448,11 @@
           "value": 3.89
         },
         {
-          "period": "2026-12-07",
+          "period": "2026-12-08",
           "value": 3.89
         }
       ],
-      "credit": "Source: Federal Reserve Bank of New York, EFFR, accessed 2026-12-08. The EFFR is subject to the Terms of Use posted at newyorkfed.org. The New York Fed is not responsible for publication of the EFFR by Asadbek Abdurashidov (aabdurashidov.ch), does not sanction or endorse any particular republication, and has no liability for your use.",
+      "credit": "Source: Federal Reserve Bank of New York, EFFR, accessed 2026-12-09. The EFFR is subject to the Terms of Use posted at newyorkfed.org. The New York Fed is not responsible for publication of the EFFR by Asadbek Abdurashidov (aabdurashidov.ch), does not sanction or endorse any particular republication, and has no liability for your use.",
       "source": "nyfed"
     },
     {
@@ -464,7 +464,7 @@
       "unit": "PC",
       "frequency": "B",
       "latest": {
-        "period": "2026-12-07",
+        "period": "2026-12-08",
         "value": 3.91
       },
       "change_short": {
@@ -472,16 +472,16 @@
         "unit": "pp",
         "from": "2026-11-06",
         "months": 1,
-        "days": 31,
+        "days": 32,
         "exact": true,
         "label": "vs 1 month earlier"
       },
       "change_1y": {
-        "value": -0.020000000000000018,
+        "value": -0.040000000000000036,
         "unit": "pp",
-        "from": "2025-12-05",
+        "from": "2025-12-08",
         "months": 12,
-        "days": 367,
+        "days": 365,
         "exact": true
       },
       "financing_sign": "lower_is_easier",
@@ -583,11 +583,11 @@
           "value": 4.03
         },
         {
-          "period": "2026-12-07",
+          "period": "2026-12-08",
           "value": 3.91
         }
       ],
-      "credit": "Source: Federal Reserve Bank of New York, SOFR, accessed 2026-12-08. The SOFR is subject to the Terms of Use posted at newyorkfed.org. The New York Fed is not responsible for publication of the SOFR by Asadbek Abdurashidov (aabdurashidov.ch), does not sanction or endorse any particular republication, and has no liability for your use. The SOFR Data are calculated using data provided under a license granted to the New York Fed by DTCC Solutions LLC (Solutions), an affiliate of The Depository Trust & Clearing Corporation. Solutions, its affiliates, and third parties from which they obtained data have no liability for the content of this material.",
+      "credit": "Source: Federal Reserve Bank of New York, SOFR, accessed 2026-12-09. The SOFR is subject to the Terms of Use posted at newyorkfed.org. The New York Fed is not responsible for publication of the SOFR by Asadbek Abdurashidov (aabdurashidov.ch), does not sanction or endorse any particular republication, and has no liability for your use. The SOFR Data are calculated using data provided under a license granted to the New York Fed by DTCC Solutions LLC (Solutions), an affiliate of The Depository Trust & Clearing Corporation. Solutions, its affiliates, and third parties from which they obtained data have no liability for the content of this material.",
       "source": "nyfed"
     },
     {
@@ -722,7 +722,7 @@
           "value": 0.0
         }
       ],
-      "credit": "Source: Swiss National Bank (SNB), data portal cube snbgwdzid (LZ), accessed 2026-12-08",
+      "credit": "Source: Swiss National Bank (SNB), data portal cube snbgwdzid (LZ), accessed 2026-12-09",
       "source": "snb"
     },
     {
@@ -734,24 +734,24 @@
       "unit": "PCPA",
       "frequency": "B",
       "latest": {
-        "period": "2026-12-07",
-        "value": 3.0037438671
+        "period": "2026-12-08",
+        "value": 2.986576681
       },
       "change_short": {
-        "value": 0.07324835609999969,
+        "value": 0.05608116999999968,
         "unit": "pp",
         "from": "2026-11-06",
         "months": 1,
-        "days": 31,
+        "days": 32,
         "exact": true,
         "label": "vs 1 month earlier"
       },
       "change_1y": {
-        "value": 0.9508340990999997,
+        "value": 0.8737809111999999,
         "unit": "pp",
-        "from": "2025-12-05",
+        "from": "2025-12-08",
         "months": 12,
-        "days": 367,
+        "days": 365,
         "exact": true
       },
       "financing_sign": "lower_is_easier",
@@ -853,11 +853,11 @@
           "value": 3.0245303121
         },
         {
-          "period": "2026-12-07",
-          "value": 3.0037438671
+          "period": "2026-12-08",
+          "value": 2.986576681
         }
       ],
-      "credit": "Source: ECB Data Portal, YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y, accessed 2026-12-08",
+      "credit": "Source: ECB Data Portal, YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y, accessed 2026-12-09",
       "source": "ecb"
     },
     {
@@ -869,24 +869,24 @@
       "unit": "PCPA",
       "frequency": "B",
       "latest": {
-        "period": "2026-12-07",
-        "value": 3.2558559336
+        "period": "2026-12-08",
+        "value": 3.2292059518
       },
       "change_short": {
-        "value": -0.02973287950000003,
+        "value": -0.05638286129999992,
         "unit": "pp",
         "from": "2026-11-06",
         "months": 1,
-        "days": 31,
+        "days": 32,
         "exact": true,
         "label": "vs 1 month earlier"
       },
       "change_1y": {
-        "value": 0.38380655249999984,
+        "value": 0.2913796233000001,
         "unit": "pp",
-        "from": "2025-12-05",
+        "from": "2025-12-08",
         "months": 12,
-        "days": 367,
+        "days": 365,
         "exact": true
       },
       "financing_sign": "lower_is_easier",
@@ -988,11 +988,11 @@
           "value": 3.3090142346
         },
         {
-          "period": "2026-12-07",
-          "value": 3.2558559336
+          "period": "2026-12-08",
+          "value": 3.2292059518
         }
       ],
-      "credit": "Source: ECB Data Portal, YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y, accessed 2026-12-08",
+      "credit": "Source: ECB Data Portal, YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y, accessed 2026-12-09",
       "source": "ecb"
     },
     {
@@ -1004,24 +1004,24 @@
       "unit": "PC",
       "frequency": "B",
       "latest": {
-        "period": "2026-12-07",
-        "value": 4.37
+        "period": "2026-12-09",
+        "value": 4.38
       },
       "change_short": {
-        "value": 0.17999999999999972,
+        "value": 0.13999999999999968,
         "unit": "pp",
-        "from": "2026-11-06",
+        "from": "2026-11-09",
         "months": 1,
-        "days": 31,
+        "days": 30,
         "exact": true,
         "label": "vs 1 month earlier"
       },
       "change_1y": {
-        "value": 0.6600000000000001,
+        "value": 0.6499999999999999,
         "unit": "pp",
-        "from": "2025-12-05",
+        "from": "2025-12-09",
         "months": 12,
-        "days": 367,
+        "days": 365,
         "exact": true
       },
       "financing_sign": "lower_is_easier",
@@ -1123,11 +1123,11 @@
           "value": 4.32
         },
         {
-          "period": "2026-12-07",
-          "value": 4.37
+          "period": "2026-12-09",
+          "value": 4.38
         }
       ],
-      "credit": "Source: U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates (3 Mo), accessed 2026-12-08",
+      "credit": "Source: U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates (3 Mo), accessed 2026-12-09",
       "source": "ust"
     },
     {
@@ -1139,24 +1139,24 @@
       "unit": "PC",
       "frequency": "B",
       "latest": {
-        "period": "2026-12-07",
-        "value": 4.79
+        "period": "2026-12-09",
+        "value": 4.78
       },
       "change_short": {
-        "value": 0.28000000000000025,
+        "value": 0.22000000000000064,
         "unit": "pp",
-        "from": "2026-11-06",
+        "from": "2026-11-09",
         "months": 1,
-        "days": 31,
+        "days": 30,
         "exact": true,
         "label": "vs 1 month earlier"
       },
       "change_1y": {
-        "value": 1.23,
+        "value": 1.1700000000000004,
         "unit": "pp",
-        "from": "2025-12-05",
+        "from": "2025-12-09",
         "months": 12,
-        "days": 367,
+        "days": 365,
         "exact": true
       },
       "financing_sign": "lower_is_easier",
@@ -1258,11 +1258,11 @@
           "value": 4.74
         },
         {
-          "period": "2026-12-07",
-          "value": 4.79
+          "period": "2026-12-09",
+          "value": 4.78
         }
       ],
-      "credit": "Source: U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates (2 Yr), accessed 2026-12-08",
+      "credit": "Source: U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates (2 Yr), accessed 2026-12-09",
       "source": "ust"
     },
     {
@@ -1274,24 +1274,24 @@
       "unit": "PC",
       "frequency": "B",
       "latest": {
-        "period": "2026-12-07",
-        "value": 5.01
+        "period": "2026-12-09",
+        "value": 4.92
       },
       "change_short": {
-        "value": 0.14999999999999947,
+        "value": 0.040000000000000036,
         "unit": "pp",
-        "from": "2026-11-06",
+        "from": "2026-11-09",
         "months": 1,
-        "days": 31,
+        "days": 30,
         "exact": true,
         "label": "vs 1 month earlier"
       },
       "change_1y": {
-        "value": 0.8700000000000001,
+        "value": 0.7400000000000002,
         "unit": "pp",
-        "from": "2025-12-05",
+        "from": "2025-12-09",
         "months": 12,
-        "days": 367,
+        "days": 365,
         "exact": true
       },
       "financing_sign": "lower_is_easier",
@@ -1393,11 +1393,11 @@
           "value": 4.93
         },
         {
-          "period": "2026-12-07",
-          "value": 5.01
+          "period": "2026-12-09",
+          "value": 4.92
         }
       ],
-      "credit": "Source: U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates (10 Yr), accessed 2026-12-08",
+      "credit": "Source: U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates (10 Yr), accessed 2026-12-09",
       "source": "ust"
     },
     {
@@ -1532,7 +1532,7 @@
           "value": 3.416
         }
       ],
-      "credit": "Source: ECB Data Portal, IRS.M.DE.L.L40.CI.0000.EUR.N.Z, accessed 2026-12-08",
+      "credit": "Source: ECB Data Portal, IRS.M.DE.L.L40.CI.0000.EUR.N.Z, accessed 2026-12-09",
       "source": "ecb"
     },
     {
@@ -1667,7 +1667,7 @@
           "value": 4.89
         }
       ],
-      "credit": "Source: ECB Data Portal, IRS.M.FR.L.L40.CI.0000.EUR.N.Z, accessed 2026-12-08",
+      "credit": "Source: ECB Data Portal, IRS.M.FR.L.L40.CI.0000.EUR.N.Z, accessed 2026-12-09",
       "source": "ecb"
     },
     {
@@ -1802,7 +1802,7 @@
           "value": 4.68
         }
       ],
-      "credit": "Source: ECB Data Portal, IRS.M.IT.L.L40.CI.0000.EUR.N.Z, accessed 2026-12-08",
+      "credit": "Source: ECB Data Portal, IRS.M.IT.L.L40.CI.0000.EUR.N.Z, accessed 2026-12-09",
       "source": "ecb"
     },
     {
@@ -1937,7 +1937,7 @@
           "value": 4.066
         }
       ],
-      "credit": "Source: ECB Data Portal, IRS.M.ES.L.L40.CI.0000.EUR.N.Z, accessed 2026-12-08",
+      "credit": "Source: ECB Data Portal, IRS.M.ES.L.L40.CI.0000.EUR.N.Z, accessed 2026-12-09",
       "source": "ecb"
     },
     {
@@ -2072,7 +2072,7 @@
           "value": 3.91
         }
       ],
-      "credit": "Source: ECB Data Portal, MIR.M.U2.B.A2I.AM.R.A.2240.EUR.N, accessed 2026-12-08",
+      "credit": "Source: ECB Data Portal, MIR.M.U2.B.A2I.AM.R.A.2240.EUR.N, accessed 2026-12-09",
       "source": "ecb"
     },
     {
@@ -2143,7 +2143,7 @@
           "value": 8.55228309538633
         }
       ],
-      "credit": "Source: ECB Data Portal, BLS.Q.U2.ALL.O.E.Z.B3.ST.S.WFNET, accessed 2026-12-08",
+      "credit": "Source: ECB Data Portal, BLS.Q.U2.ALL.O.E.Z.B3.ST.S.WFNET, accessed 2026-12-09",
       "source": "ecb"
     },
     {
@@ -2155,22 +2155,22 @@
       "unit": "PURE_NUMB",
       "frequency": "D",
       "latest": {
-        "period": "2026-12-04",
-        "value": 0.03130451504746714
+        "period": "2026-12-08",
+        "value": 0.02524474551467803
       },
       "change_short": {
-        "value": 0.02285490750706906,
+        "value": 0.01977852824425062,
         "unit": "index",
-        "from": "2026-11-04",
+        "from": "2026-11-06",
         "months": 1,
-        "days": 30,
+        "days": 32,
         "exact": true,
         "label": "vs 1 month earlier"
       },
       "change_1y": {
-        "value": 0.01088391566441772,
+        "value": 0.0016337442445065568,
         "unit": "index",
-        "from": "2025-12-04",
+        "from": "2025-12-08",
         "months": 12,
         "days": 365,
         "exact": true
@@ -2271,14 +2271,14 @@
         },
         {
           "period": "2026-11-30",
-          "value": 0.03433929205583449
+          "value": 0.03432429571957279
         },
         {
-          "period": "2026-12-04",
-          "value": 0.03130451504746714
+          "period": "2026-12-08",
+          "value": 0.02524474551467803
         }
       ],
-      "credit": "Source: ECB Data Portal, CISS.D.U2.Z0Z.4F.EC.SS_CIN.IDX, accessed 2026-12-08",
+      "credit": "Source: ECB Data Portal, CISS.D.U2.Z0Z.4F.EC.SS_CIN.IDX, accessed 2026-12-09",
       "source": "ecb"
     },
     {
@@ -2349,7 +2349,7 @@
           "value": 0.4
         }
       ],
-      "credit": "Source: Eurostat, namq_10_gdp, accessed 2026-12-08",
+      "credit": "Source: Eurostat, namq_10_gdp, accessed 2026-12-09",
       "source": "eurostat"
     },
     {
@@ -2484,7 +2484,7 @@
           "value": 3.7
         }
       ],
-      "credit": "Source: Eurostat, prc_hicp_minr, accessed 2026-12-08",
+      "credit": "Source: Eurostat, prc_hicp_minr, accessed 2026-12-09",
       "source": "eurostat"
     },
     {
@@ -2619,7 +2619,7 @@
           "value": 6.6
         }
       ],
-      "credit": "Source: Eurostat, une_rt_m, accessed 2026-12-08",
+      "credit": "Source: Eurostat, une_rt_m, accessed 2026-12-09",
       "source": "eurostat"
     },
     {
@@ -2754,7 +2754,7 @@
           "value": 95.8
         }
       ],
-      "credit": "Source: European Commission (DG ECFIN), via Eurostat ei_bssi_m_r2, accessed 2026-12-08",
+      "credit": "Source: European Commission (DG ECFIN), via Eurostat ei_bssi_m_r2, accessed 2026-12-09",
       "source": "eurostat"
     },
     {
@@ -2889,7 +2889,7 @@
           "value": 97.5
         }
       ],
-      "credit": "Source: Eurostat, sts_inpr_m, accessed 2026-12-08",
+      "credit": "Source: Eurostat, sts_inpr_m, accessed 2026-12-09",
       "source": "eurostat"
     },
     {
@@ -2960,7 +2960,7 @@
           "value": 210.3
         }
       ],
-      "credit": "Source: Eurostat, sts_rb_q, accessed 2026-12-08",
+      "credit": "Source: Eurostat, sts_rb_q, accessed 2026-12-09",
       "source": "eurostat"
     },
     {
@@ -3091,7 +3091,7 @@
           "value": 4.0
         }
       ],
-      "credit": "Source: U.S. Bureau of Labor Statistics, LNS14000000, accessed 2026-12-08",
+      "credit": "Source: U.S. Bureau of Labor Statistics, LNS14000000, accessed 2026-12-09",
       "source": "bls"
     },
     {
@@ -3222,7 +3222,7 @@
           "value": 337.511
         }
       ],
-      "credit": "Source: U.S. Bureau of Labor Statistics, CUUR0000SA0, accessed 2026-12-08",
+      "credit": "Source: U.S. Bureau of Labor Statistics, CUUR0000SA0, accessed 2026-12-09",
       "source": "bls"
     },
     {
@@ -3357,7 +3357,7 @@
           "value": 159209.0
         }
       ],
-      "credit": "Source: U.S. Bureau of Labor Statistics, CES0000000001, accessed 2026-12-08",
+      "credit": "Source: U.S. Bureau of Labor Statistics, CES0000000001, accessed 2026-12-09",
       "source": "bls"
     },
     {
@@ -3392,7 +3392,7 @@
           "value": 1886027.0
         }
       ],
-      "credit": "Source: Eurostat, road_go_ta_tott, accessed 2026-12-08",
+      "credit": "Source: Eurostat, road_go_ta_tott, accessed 2026-12-09",
       "source": "eurostat"
     },
     {
@@ -3404,22 +3404,22 @@
       "unit": "USD",
       "frequency": "D",
       "latest": {
-        "period": "2026-12-08",
-        "value": 1.0846
+        "period": "2026-12-09",
+        "value": 1.088
       },
       "change_short": {
-        "value": -0.02857142857142858,
+        "value": -0.02796390601268639,
         "unit": "%",
-        "from": "2026-11-06",
+        "from": "2026-11-09",
         "months": 1,
-        "days": 32,
+        "days": 30,
         "exact": true,
         "label": "vs 1 month earlier"
       },
       "change_1y": {
-        "value": -0.06941226941226941,
+        "value": -0.06505113001632712,
         "unit": "%",
-        "from": "2025-12-08",
+        "from": "2025-12-09",
         "months": 12,
         "days": 365,
         "exact": true
@@ -3523,11 +3523,11 @@
           "value": 1.0894
         },
         {
-          "period": "2026-12-08",
-          "value": 1.0846
+          "period": "2026-12-09",
+          "value": 1.088
         }
       ],
-      "credit": "Source: ECB Data Portal, EXR.D.USD.EUR.SP00.A, accessed 2026-12-08",
+      "credit": "Source: ECB Data Portal, EXR.D.USD.EUR.SP00.A, accessed 2026-12-09",
       "source": "ecb"
     },
     {
@@ -3539,22 +3539,22 @@
       "unit": "CHF",
       "frequency": "D",
       "latest": {
-        "period": "2026-12-08",
-        "value": 0.9278
+        "period": "2026-12-09",
+        "value": 0.9303
       },
       "change_short": {
-        "value": 0.014765394290714218,
+        "value": 0.015168048886949004,
         "unit": "%",
-        "from": "2026-11-06",
+        "from": "2026-11-09",
         "months": 1,
-        "days": 32,
+        "days": 30,
         "exact": true,
         "label": "vs 1 month earlier"
       },
       "change_1y": {
-        "value": -0.011717085641244185,
+        "value": -0.008737346830047898,
         "unit": "%",
-        "from": "2025-12-08",
+        "from": "2025-12-09",
         "months": 12,
         "days": 365,
         "exact": true
@@ -3658,11 +3658,11 @@
           "value": 0.9153
         },
         {
-          "period": "2026-12-08",
-          "value": 0.9278
+          "period": "2026-12-09",
+          "value": 0.9303
         }
       ],
-      "credit": "Source: ECB Data Portal, EXR.D.CHF.EUR.SP00.A, accessed 2026-12-08",
+      "credit": "Source: ECB Data Portal, EXR.D.CHF.EUR.SP00.A, accessed 2026-12-09",
       "source": "ecb"
     },
     {
@@ -3674,22 +3674,22 @@
       "unit": "GBP",
       "frequency": "D",
       "latest": {
-        "period": "2026-12-08",
-        "value": 0.8349
+        "period": "2026-12-09",
+        "value": 0.8339
       },
       "change_short": {
-        "value": 0.0008991188635136815,
+        "value": -0.0004794438451397598,
         "unit": "%",
-        "from": "2026-11-06",
+        "from": "2026-11-09",
         "months": 1,
-        "days": 32,
+        "days": 30,
         "exact": true,
         "label": "vs 1 month earlier"
       },
       "change_1y": {
-        "value": -0.04539217928195749,
+        "value": -0.04533485975958795,
         "unit": "%",
-        "from": "2025-12-08",
+        "from": "2025-12-09",
         "months": 12,
         "days": 365,
         "exact": true
@@ -3793,11 +3793,11 @@
           "value": 0.8349
         },
         {
-          "period": "2026-12-08",
-          "value": 0.8349
+          "period": "2026-12-09",
+          "value": 0.8339
         }
       ],
-      "credit": "Source: ECB Data Portal, EXR.D.GBP.EUR.SP00.A, accessed 2026-12-08",
+      "credit": "Source: ECB Data Portal, EXR.D.GBP.EUR.SP00.A, accessed 2026-12-09",
       "source": "ecb"
     }
   ],
