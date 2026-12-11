@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
  "public": true,
- "as_of": "2026-12-09",
- "built_at": "2026-12-09T21:44:27+00:00",
- "fundamentals_built": "2026-12-09 21:39 UTC",
+ "as_of": "2026-12-11",
+ "built_at": "2026-12-11T23:59:45+00:00",
+ "fundamentals_built": "2026-12-11 23:56 UTC",
  "scope": "Public filing supplements: SEC company facts, the Treasury reference and a dated synthetic-rating table. No market quotes.",
  "spread_table": {
   "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
@@ -36,15 +36,15 @@
      ]
     },
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual EBIT / accrual interest expense = 503.42×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual EBIT / accrual interest expense = 503.42×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 503.42471042471044,
      "fiscal_year_end": "2026-01-25",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -92,15 +92,15 @@
      ]
     },
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual EBIT / accrual interest expense = 50.88×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual EBIT / accrual interest expense = 50.88×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 50.880694854146185,
      "fiscal_year_end": "2026-06-30",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -108,15 +108,15 @@
    "ticker": "AMZN",
    "fields": {
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual EBIT / accrual interest expense = 35.17×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual EBIT / accrual interest expense = 35.17×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 35.16930518909411,
      "fiscal_year_end": "2025-12-31",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -143,15 +143,15 @@
      "date": "2025-12-31"
     },
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual EBIT / accrual interest expense = 175.32×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual EBIT / accrual interest expense = 175.32×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 175.32472826086956,
      "fiscal_year_end": "2025-12-31",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -171,15 +171,15 @@
      ]
     },
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual EBIT / accrual interest expense = 71.48×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual EBIT / accrual interest expense = 71.48×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 71.48154506437768,
      "fiscal_year_end": "2025-12-31",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -187,15 +187,15 @@
    "ticker": "AVGO",
    "fields": {
     "costDebt": {
-     "value": 5.47,
+     "value": 5.43,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.55% spread. Annual EBIT / accrual interest expense = 7.94×; synthetic Aa2/AA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.55% spread. Annual EBIT / accrual interest expense = 7.94×; synthetic Aa2/AA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 7.938940809968847,
      "fiscal_year_end": "2025-11-02",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -207,15 +207,15 @@
    "ticker": "TSLA",
    "fields": {
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual EBIT / accrual interest expense = 12.88×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual EBIT / accrual interest expense = 12.88×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 12.884615384615385,
      "fiscal_year_end": "2025-12-31",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -223,15 +223,15 @@
    "ticker": "LLY",
    "fields": {
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual pre-tax income + interest expense / accrual interest expense = 29.75×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual pre-tax income + interest expense / accrual interest expense = 29.75×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 29.74972067039106,
      "fiscal_year_end": "2025-12-31",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -255,15 +255,15 @@
      ]
     },
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual EBIT / accrual interest expense = 17.16×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual EBIT / accrual interest expense = 17.16×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 17.16217820762128,
      "fiscal_year_end": "2025-12-31",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -278,15 +278,15 @@
      "date": "2025-12-31"
     },
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual EBIT / accrual interest expense = 26.17×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual EBIT / accrual interest expense = 26.17×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 26.173130193905816,
      "fiscal_year_end": "2025-12-31",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -301,15 +301,15 @@
      "date": "2026-09-30"
     },
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual EBIT / accrual interest expense = 37.08×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual EBIT / accrual interest expense = 37.08×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 37.0844327176781,
      "fiscal_year_end": "2026-09-30",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -317,15 +317,15 @@
    "ticker": "XOM",
    "fields": {
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual pre-tax income + interest expense / accrual interest expense = 69.44×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual pre-tax income + interest expense / accrual interest expense = 69.44×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 69.43781094527363,
      "fiscal_year_end": "2025-12-31",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -345,15 +345,15 @@
      ]
     },
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual EBIT / accrual interest expense = 80.59×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual EBIT / accrual interest expense = 80.59×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 80.58620689655173,
      "fiscal_year_end": "2026-08-30",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -361,15 +361,15 @@
    "ticker": "WMT",
    "fields": {
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual EBIT / accrual interest expense = 12.87×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual EBIT / accrual interest expense = 12.87×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 12.86669542709232,
      "fiscal_year_end": "2026-01-31",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -396,15 +396,15 @@
      "date": "2026-02-01"
     },
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual EBIT / accrual interest expense = 8.66×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual EBIT / accrual interest expense = 8.66×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 8.660862354892206,
      "fiscal_year_end": "2026-02-01",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -431,15 +431,15 @@
      "date": "2026-09-03"
     },
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual EBIT / accrual interest expense = 937.17×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual EBIT / accrual interest expense = 937.17×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 937.1698113207547,
      "fiscal_year_end": "2026-09-03",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -447,15 +447,15 @@
    "ticker": "JNJ",
    "fields": {
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual pre-tax income + interest expense / accrual interest expense = 34.55×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual pre-tax income + interest expense / accrual interest expense = 34.55×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 34.55406797116375,
      "fiscal_year_end": "2025-12-28",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -474,15 +474,15 @@
      "date": "2026-05-31"
     },
     "costDebt": {
-     "value": 5.7,
+     "value": 5.66,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.78% spread. Annual EBIT / accrual interest expense = 4.48×; synthetic A2/A band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.78% spread. Annual EBIT / accrual interest expense = 4.48×; synthetic A2/A band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 4.480539247662535,
      "fiscal_year_end": "2026-05-31",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -490,15 +490,43 @@
    "ticker": "PG",
    "fields": {
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual EBIT / accrual interest expense = 22.52×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual EBIT / accrual interest expense = 22.52×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 22.517673888255416,
      "fiscal_year_end": "2026-06-30",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
+    }
+   }
+  },
+  "AMAT": {
+   "ticker": "AMAT",
+   "fields": {
+    "nci": {
+     "value": 0.0,
+     "kind": "derived",
+     "note": "Assets − liabilities − parent shareholders’ equity = 0; no residual NCI in the consolidated balance sheet. No zero is inferred from a missing tag.",
+     "source": "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/",
+     "date": "2026-10-25",
+     "operands": [
+      45400000000,
+      19294000000,
+      26106000000
+     ]
+    },
+    "costDebt": {
+     "value": 5.28,
+     "kind": "assumption",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual EBIT / accrual interest expense = 40.46×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
+     "date": "2026-01",
+     "method": "synthetic_rating",
+     "coverage": 40.46350364963504,
+     "fiscal_year_end": "2026-10-25",
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -513,15 +541,15 @@
      "date": "2025-12-31"
     },
     "costDebt": {
-     "value": 5.7,
+     "value": 5.66,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.78% spread. Annual EBIT / accrual interest expense = 5.21×; synthetic A2/A band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.78% spread. Annual EBIT / accrual interest expense = 5.21×; synthetic A2/A band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 5.210853784998272,
      "fiscal_year_end": "2025-12-31",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -536,15 +564,15 @@
      "date": "2025-12-31"
     },
     "costDebt": {
-     "value": 5.47,
+     "value": 5.43,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.55% spread. Annual EBIT / accrual interest expense = 8.32×; synthetic Aa2/AA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.55% spread. Annual EBIT / accrual interest expense = 8.32×; synthetic Aa2/AA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 8.32043530834341,
      "fiscal_year_end": "2025-12-31",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -576,15 +604,15 @@
      ]
     },
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual EBIT / accrual interest expense = 10.45×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual EBIT / accrual interest expense = 10.45×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 10.454421768707483,
      "fiscal_year_end": "2026-07-25",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -599,15 +627,15 @@
      "date": "2025-12-31"
     },
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual EBIT / accrual interest expense = 9.38×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual EBIT / accrual interest expense = 9.38×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 9.383742911153119,
      "fiscal_year_end": "2025-12-31",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -619,15 +647,15 @@
    "ticker": "IBM",
    "fields": {
     "costDebt": {
-     "value": 5.62,
+     "value": 5.58,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.70% spread. Annual pre-tax income + interest expense / accrual interest expense = 6.34×; synthetic A1/A+ band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.70% spread. Annual pre-tax income + interest expense / accrual interest expense = 6.34×; synthetic A1/A+ band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 6.337467700258398,
      "fiscal_year_end": "2025-12-31",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -650,15 +678,15 @@
      "date": "2025-12-31"
     },
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual pre-tax income + interest expense / accrual interest expense = 17.22×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual pre-tax income + interest expense / accrual interest expense = 17.22×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 17.222678718159408,
      "fiscal_year_end": "2025-12-31",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -666,15 +694,15 @@
    "ticker": "AMD",
    "fields": {
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual EBIT / accrual interest expense = 28.20×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual EBIT / accrual interest expense = 28.20×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 28.198473282442748,
      "fiscal_year_end": "2025-12-27",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -682,15 +710,15 @@
    "ticker": "ABT",
    "fields": {
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual EBIT / accrual interest expense = 16.33×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual EBIT / accrual interest expense = 16.33×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 16.33468559837728,
      "fiscal_year_end": "2025-12-31",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -702,15 +730,15 @@
    "ticker": "LIN",
    "fields": {
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual EBIT / accrual interest expense = 34.99×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual EBIT / accrual interest expense = 34.99×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 34.9921568627451,
      "fiscal_year_end": "2025-12-31",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -726,15 +754,15 @@
    "ticker": "MCD",
    "fields": {
     "costDebt": {
-     "value": 5.47,
+     "value": 5.43,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.55% spread. Annual EBIT / accrual interest expense = 7.83×; synthetic Aa2/AA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.55% spread. Annual EBIT / accrual interest expense = 7.83×; synthetic Aa2/AA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 7.833754740834387,
      "fiscal_year_end": "2025-12-31",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -756,15 +784,15 @@
      "date": "2025-12-31"
     },
     "costDebt": {
-     "value": 5.81,
+     "value": 5.77,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.89% spread. Annual EBIT / accrual interest expense = 3.55×; synthetic A3/A- band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.89% spread. Annual EBIT / accrual interest expense = 3.55×; synthetic A3/A- band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 3.551146384479718,
      "fiscal_year_end": "2025-12-31",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -783,15 +811,15 @@
      ]
     },
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual pre-tax income + interest expense / accrual interest expense = 16.52×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual pre-tax income + interest expense / accrual interest expense = 16.52×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 16.524686809137805,
      "fiscal_year_end": "2025-12-31",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -806,15 +834,15 @@
      "date": "2025-12-31"
     },
     "costDebt": {
-     "value": 5.7,
+     "value": 5.66,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.78% spread. Annual EBIT / cash interest paid proxy (accrual interest is unavailable) = 5.01×; synthetic A2/A band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.78% spread. Annual EBIT / cash interest paid proxy (accrual interest is unavailable) = 5.01×; synthetic A2/A band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 5.005382131324004,
      "fiscal_year_end": "2025-12-31",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -850,15 +878,15 @@
      ]
     },
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual EBIT / accrual interest expense = 25.71×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual EBIT / accrual interest expense = 25.71×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 25.712962962962962,
      "fiscal_year_end": "2026-01-31",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -878,15 +906,15 @@
      ]
     },
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual EBIT / accrual interest expense = 11.09×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual EBIT / accrual interest expense = 11.09×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 11.09208103130755,
      "fiscal_year_end": "2025-12-31",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -912,15 +940,15 @@
      "date": "2025-12-31"
     },
     "costDebt": {
-     "value": 5.32,
+     "value": 5.28,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.40% spread. Annual EBIT / accrual interest expense = 12.65×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.40% spread. Annual EBIT / accrual interest expense = 12.65×; synthetic Aaa/AAA band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 12.647727272727273,
      "fiscal_year_end": "2025-12-31",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -940,15 +968,15 @@
      ]
     },
     "costDebt": {
-     "value": 5.7,
+     "value": 5.66,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.78% spread. Annual EBIT / accrual interest expense = 5.46×; synthetic A2/A band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.78% spread. Annual EBIT / accrual interest expense = 5.46×; synthetic A2/A band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 5.457637600494744,
      "fiscal_year_end": "2025-12-31",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   },
@@ -963,31 +991,15 @@
      "date": "2025-12-31"
     },
     "costDebt": {
-     "value": 5.7,
+     "value": 5.66,
      "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.78% spread. Annual EBIT / accrual interest expense = 4.37×; synthetic A2/A band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
+     "note": "Synthetic borrowing-cost estimate: 4.88% Treasury (2026-12-11) + 0.78% spread. Annual EBIT / accrual interest expense = 4.37×; synthetic A2/A band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
      "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
      "date": "2026-01",
      "method": "synthetic_rating",
      "coverage": 4.370929190319689,
      "fiscal_year_end": "2025-12-31",
-     "risk_free_date": "2026-12-09"
-    }
-   }
-  },
-  "CAT": {
-   "ticker": "CAT",
-   "fields": {
-    "costDebt": {
-     "value": 5.62,
-     "kind": "assumption",
-     "note": "Synthetic borrowing-cost estimate: 4.92% Treasury (2026-12-09) + 0.70% spread. Annual EBIT / cash interest paid proxy (accrual interest is unavailable) = 6.05×; synthetic A1/A+ band. Spread table: January 2026. This is a source-based estimate, not a current traded company yield or an agency credit rating.",
-     "source": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
-     "date": "2026-01",
-     "method": "synthetic_rating",
-     "coverage": 6.0537459283387625,
-     "fiscal_year_end": "2025-12-31",
-     "risk_free_date": "2026-12-09"
+     "risk_free_date": "2026-12-11"
     }
    }
   }

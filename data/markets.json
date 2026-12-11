@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-11",
   "rank_basis": "public_float_unverified",
   "source": "SEC EDGAR: XBRL frames (dei:EntityPublicFloat, us-gaap:Assets), submissions, companyconcept",
   "cross_check": {
@@ -30,7 +30,7 @@
       "MICROSOFT CORPORATION"
     ],
     "top3_float": 11247099000000.0,
-    "bottom25_float": 5666976312842.0,
+    "bottom25_float": 5786629269387.0,
     "top3_exceeds_bottom25": true,
     "assets_limit": 100.0
   },
@@ -48,12 +48,12 @@
       "ticker_source": "submissions",
       "public_float": 4000000000000.0,
       "float_end": "2025-07-25",
-      "shares": 24100000000.0,
+      "shares": 24000000000.0,
       "shares_basis": "dei_cover",
-      "shares_end": "2026-08-21",
-      "assets": 320272000000.0,
-      "assets_end": "2026-07-26",
-      "float_to_assets": 12.489384023579957,
+      "shares_end": "2026-12-07",
+      "assets": 372188000000.0,
+      "assets_end": "2026-10-25",
+      "float_to_assets": 10.747256762711318,
       "badges": [],
       "fundamentals": {
         "fy": 2026,
@@ -2528,6 +2528,119 @@
     },
     {
       "rank": 24,
+      "name": "APPLIED MATERIALS INC /DE",
+      "ticker": "AMAT",
+      "ticker_source": "submissions",
+      "public_float": 330127436472.0,
+      "float_end": "2026-04-26",
+      "shares": 787127571.0,
+      "shares_basis": "dei_cover",
+      "shares_end": "2026-12-04",
+      "assets": 45400000000.0,
+      "assets_end": "2026-10-25",
+      "float_to_assets": 7.271529437709251,
+      "badges": [],
+      "fundamentals": {
+        "fy": 2026,
+        "fy_start": "2025-10-27",
+        "fy_end": "2026-10-25",
+        "financial": false,
+        "not_comparable": null,
+        "reasons": {},
+        "sources": {
+          "revenue": {
+            "form": "10-K",
+            "accession": "0001628280-26-078645",
+            "filed": "2026-12-11",
+            "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/",
+            "concept": "RevenueFromContractWithCustomerExcludingAssessedTax"
+          },
+          "revenue_prior": {
+            "form": "10-K",
+            "accession": "0001628280-26-078645",
+            "filed": "2026-12-11",
+            "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/",
+            "concept": "RevenueFromContractWithCustomerExcludingAssessedTax"
+          },
+          "growth_yoy": {
+            "form": "10-K",
+            "accession": "0001628280-26-078645",
+            "filed": "2026-12-11",
+            "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/",
+            "concept": "RevenueFromContractWithCustomerExcludingAssessedTax"
+          },
+          "operating_income": {
+            "form": "10-K",
+            "accession": "0001628280-26-078645",
+            "filed": "2026-12-11",
+            "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/",
+            "concept": "OperatingIncomeLoss"
+          },
+          "operating_margin": {
+            "form": "10-K",
+            "accession": "0001628280-26-078645",
+            "filed": "2026-12-11",
+            "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/",
+            "concept": "OperatingIncomeLoss"
+          },
+          "cfo": {
+            "form": "10-K",
+            "accession": "0001628280-26-078645",
+            "filed": "2026-12-11",
+            "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/",
+            "concept": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "capex": {
+            "form": "10-K",
+            "accession": "0001628280-26-078645",
+            "filed": "2026-12-11",
+            "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/",
+            "concept": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "fcf": {
+            "form": "10-K",
+            "accession": "0001628280-26-078645",
+            "filed": "2026-12-11",
+            "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/",
+            "concept": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "fcf_margin": {
+            "form": "10-K",
+            "accession": "0001628280-26-078645",
+            "filed": "2026-12-11",
+            "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/",
+            "concept": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "capex_to_revenue": {
+            "form": "10-K",
+            "accession": "0001628280-26-078645",
+            "filed": "2026-12-11",
+            "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/",
+            "concept": "PaymentsToAcquirePropertyPlantAndEquipment"
+          }
+        },
+        "revenue": 34446000000,
+        "revenue_prior": 28368000000,
+        "growth_yoy": 0.21425549915397632,
+        "operating_income": 11087000000,
+        "operating_margin": 0.3218661092724845,
+        "cfo": 8868000000,
+        "capex": 2672000000,
+        "fcf": 6196000000,
+        "fcf_margin": 0.17987574754688498,
+        "capex_to_revenue": 0.07757069035591942,
+        "prior": {
+          "revenue": 28368000000,
+          "operating_income": 8289000000,
+          "fcf": 5698000000
+        },
+        "prior_fy_end": "2025-10-26"
+      },
+      "logo": null,
+      "brand_hex": null
+    },
+    {
+      "rank": 25,
       "name": "AbbVie Inc.",
       "ticker": "ABBV",
       "ticker_source": "submissions",
@@ -2640,7 +2753,7 @@
       "brand_hex": "071D49"
     },
     {
-      "rank": 25,
+      "rank": 26,
       "name": "COCA COLA CO",
       "ticker": "KO",
       "ticker_source": "submissions",
@@ -2753,7 +2866,7 @@
       "brand_hex": "D00013"
     },
     {
-      "rank": 26,
+      "rank": 27,
       "name": "Palantir Technologies Inc.",
       "ticker": "PLTR",
       "ticker_source": "submissions",
@@ -2868,7 +2981,7 @@
       "brand_hex": "101113"
     },
     {
-      "rank": 27,
+      "rank": 28,
       "name": "CISCO SYSTEMS, INC.",
       "ticker": "CSCO",
       "ticker_source": "submissions",
@@ -2981,7 +3094,7 @@
       "brand_hex": "1BA0D7"
     },
     {
-      "rank": 28,
+      "rank": 29,
       "name": "PHILIP MORRIS INTERNATIONAL INC.",
       "ticker": "PM",
       "ticker_source": "submissions",
@@ -3094,7 +3207,7 @@
       "brand_hex": null
     },
     {
-      "rank": 29,
+      "rank": 30,
       "name": "UnitedHealth Group Incorporated",
       "ticker": "UNH",
       "ticker_source": "submissions",
@@ -3190,7 +3303,7 @@
       "brand_hex": null
     },
     {
-      "rank": 30,
+      "rank": 31,
       "name": "INTERNATIONAL BUSINESS MACHINES CORPORATION",
       "ticker": "IBM",
       "ticker_source": "submissions",
@@ -3292,7 +3405,7 @@
       "brand_hex": null
     },
     {
-      "rank": 31,
+      "rank": 32,
       "name": "GENERAL ELECTRIC COMPANY",
       "ticker": "GE",
       "ticker_source": "submissions",
@@ -3394,7 +3507,7 @@
       "brand_hex": "0870D8"
     },
     {
-      "rank": 32,
+      "rank": 33,
       "name": "WELLS FARGO & COMPANY/MN",
       "ticker": "WFC",
       "ticker_source": "submissions",
@@ -3472,7 +3585,7 @@
       "brand_hex": "D71E28"
     },
     {
-      "rank": 33,
+      "rank": 34,
       "name": "Chevron Corp",
       "ticker": "CVX",
       "ticker_source": "submissions",
@@ -3574,7 +3687,7 @@
       "brand_hex": null
     },
     {
-      "rank": 34,
+      "rank": 35,
       "name": "ADVANCED MICRO DEVICES, INC.",
       "ticker": "AMD",
       "ticker_source": "submissions",
@@ -3689,7 +3802,7 @@
       "brand_hex": "ED1C24"
     },
     {
-      "rank": 35,
+      "rank": 36,
       "name": "Abbott Laboratories",
       "ticker": "ABT",
       "ticker_source": "submissions",
@@ -3802,7 +3915,7 @@
       "brand_hex": "008FC7"
     },
     {
-      "rank": 36,
+      "rank": 37,
       "name": "American Express Co",
       "ticker": "AXP",
       "ticker_source": "submissions",
@@ -3892,7 +4005,7 @@
       "brand_hex": "2E77BC"
     },
     {
-      "rank": 37,
+      "rank": 38,
       "name": "LINDE PLC",
       "ticker": "LIN",
       "ticker_source": "submissions",
@@ -4005,7 +4118,7 @@
       "brand_hex": null
     },
     {
-      "rank": 38,
+      "rank": 39,
       "name": "MORGAN STANLEY",
       "ticker": "MS",
       "ticker_source": "submissions",
@@ -4083,7 +4196,7 @@
       "brand_hex": null
     },
     {
-      "rank": 39,
+      "rank": 40,
       "name": "The Goldman Sachs Group, Inc.",
       "ticker": "GS",
       "ticker_source": "submissions",
@@ -4173,7 +4286,7 @@
       "brand_hex": "7399C6"
     },
     {
-      "rank": 40,
+      "rank": 41,
       "name": "McDONALD’S CORPORATION",
       "ticker": "MCD",
       "ticker_source": "submissions",
@@ -4286,7 +4399,7 @@
       "brand_hex": "FBC817"
     },
     {
-      "rank": 41,
+      "rank": 42,
       "name": "AT&T INC.",
       "ticker": "T",
       "ticker_source": "submissions",
@@ -4399,7 +4512,7 @@
       "brand_hex": "009FDB"
     },
     {
-      "rank": 42,
+      "rank": 43,
       "name": "Merck & Co., Inc.",
       "ticker": "MRK",
       "ticker_source": "submissions",
@@ -4501,7 +4614,7 @@
       "brand_hex": "007A73"
     },
     {
-      "rank": 43,
+      "rank": 44,
       "name": "RTX Corporation",
       "ticker": "RTX",
       "ticker_source": "submissions",
@@ -4614,7 +4727,7 @@
       "brand_hex": null
     },
     {
-      "rank": 44,
+      "rank": 45,
       "name": "Intuitive Surgical, Inc.",
       "ticker": "ISRG",
       "ticker_source": "submissions",
@@ -4727,7 +4840,7 @@
       "brand_hex": null
     },
     {
-      "rank": 45,
+      "rank": 46,
       "name": "Salesforce, Inc.",
       "ticker": "CRM",
       "ticker_source": "submissions",
@@ -4840,7 +4953,7 @@
       "brand_hex": null
     },
     {
-      "rank": 46,
+      "rank": 47,
       "name": "TEXAS INSTRUMENTS INC",
       "ticker": "TXN",
       "ticker_source": "submissions",
@@ -4953,7 +5066,7 @@
       "brand_hex": null
     },
     {
-      "rank": 47,
+      "rank": 48,
       "name": "UBER TECHNOLOGIES, INC.",
       "ticker": "UBER",
       "ticker_source": "submissions",
@@ -5066,7 +5179,7 @@
       "brand_hex": "000000"
     },
     {
-      "rank": 48,
+      "rank": 49,
       "name": "Booking Holdings Inc.",
       "ticker": "BKNG",
       "ticker_source": "submissions",
@@ -5179,7 +5292,7 @@
       "brand_hex": "003A9A"
     },
     {
-      "rank": 49,
+      "rank": 50,
       "name": "Verizon Communications Inc.",
       "ticker": "VZ",
       "ticker_source": "submissions",
@@ -5290,119 +5403,6 @@
       },
       "logo": "assets/logos/VZ.svg",
       "brand_hex": "CD040B"
-    },
-    {
-      "rank": 50,
-      "name": "CATERPILLAR INC",
-      "ticker": "CAT",
-      "ticker_source": "submissions",
-      "public_float": 180900000000.0,
-      "float_end": "2025-12-31",
-      "shares": 457594174.0,
-      "shares_basis": "dei_cover",
-      "shares_end": "2026-09-30",
-      "assets": 106843000000.0,
-      "assets_end": "2026-09-30",
-      "float_to_assets": 1.693138530366987,
-      "badges": [],
-      "fundamentals": {
-        "fy": 2025,
-        "fy_start": "2025-01-01",
-        "fy_end": "2025-12-31",
-        "financial": false,
-        "not_comparable": null,
-        "reasons": {},
-        "sources": {
-          "revenue": {
-            "form": "10-K",
-            "accession": "0000018230-26-000008",
-            "filed": "2026-02-13",
-            "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/",
-            "concept": "Revenues"
-          },
-          "revenue_prior": {
-            "form": "10-K",
-            "accession": "0000018230-26-000008",
-            "filed": "2026-02-13",
-            "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/",
-            "concept": "Revenues"
-          },
-          "growth_yoy": {
-            "form": "10-K",
-            "accession": "0000018230-26-000008",
-            "filed": "2026-02-13",
-            "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/",
-            "concept": "Revenues"
-          },
-          "operating_income": {
-            "form": "10-K",
-            "accession": "0000018230-26-000008",
-            "filed": "2026-02-13",
-            "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/",
-            "concept": "OperatingIncomeLoss"
-          },
-          "operating_margin": {
-            "form": "10-K",
-            "accession": "0000018230-26-000008",
-            "filed": "2026-02-13",
-            "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/",
-            "concept": "OperatingIncomeLoss"
-          },
-          "cfo": {
-            "form": "10-K",
-            "accession": "0000018230-26-000008",
-            "filed": "2026-02-13",
-            "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/",
-            "concept": "NetCashProvidedByUsedInOperatingActivities"
-          },
-          "capex": {
-            "form": "10-K",
-            "accession": "0000018230-26-000008",
-            "filed": "2026-02-13",
-            "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/",
-            "concept": "PaymentsToAcquirePropertyPlantAndEquipment"
-          },
-          "fcf": {
-            "form": "10-K",
-            "accession": "0000018230-26-000008",
-            "filed": "2026-02-13",
-            "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/",
-            "concept": "NetCashProvidedByUsedInOperatingActivities"
-          },
-          "fcf_margin": {
-            "form": "10-K",
-            "accession": "0000018230-26-000008",
-            "filed": "2026-02-13",
-            "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/",
-            "concept": "NetCashProvidedByUsedInOperatingActivities"
-          },
-          "capex_to_revenue": {
-            "form": "10-K",
-            "accession": "0000018230-26-000008",
-            "filed": "2026-02-13",
-            "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/",
-            "concept": "PaymentsToAcquirePropertyPlantAndEquipment"
-          }
-        },
-        "revenue": 67589000000,
-        "revenue_prior": 64809000000,
-        "growth_yoy": 0.04289527689055533,
-        "operating_income": 11151000000,
-        "operating_margin": 0.16498246756128956,
-        "cfo": 11739000000,
-        "capex": 2821000000,
-        "fcf": 8918000000,
-        "fcf_margin": 0.13194454718963144,
-        "capex_to_revenue": 0.041737560845699746,
-        "prior": {
-          "revenue": 64809000000,
-          "operating_income": 13072000000,
-          "fcf": 10047000000
-        },
-        "prior_fy_end": "2024-12-31"
-      },
-      "logo": "assets/logos/CAT.svg",
-      "brand_hex": "FFCD11"
     }
   ],
   "excluded": [
@@ -5648,10 +5648,10 @@
     }
   ],
   "fundamentals_summary": {
-    "built": "2026-12-09 21:39 UTC",
+    "built": "2026-12-11 23:56 UTC",
     "companies": 50,
-    "checks": 1359,
-    "passed": 1357,
+    "checks": 1353,
+    "passed": 1351,
     "financial_companies": 8,
     "coverage": {
       "revenue": 50,
@@ -5666,5 +5666,5 @@
       "capex_to_revenue": 46
     }
   },
-  "logo_coverage": 30
+  "logo_coverage": 29
 }

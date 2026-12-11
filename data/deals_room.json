@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-11",
   "headline": {
     "text": "117 US public-company merger proxies and tender offers were filed from June to November 2026: about as many as the 121 in the same months a year earlier (SPACs excluded).",
     "last": 117,
@@ -176,22 +176,32 @@
     },
     {
       "month": "2026-12",
-      "proxies": 5,
-      "proxies_spac": 2,
+      "proxies": 6,
+      "proxies_spac": 4,
       "tenders": 0,
       "tenders_spac": 0
     }
   ],
   "window": [
     "2025-01-01",
-    "2026-12-09"
+    "2026-12-11"
   ],
   "amendments_skipped": {
-    "SC TO-T": 373
+    "SC TO-T": 374
   },
-  "spac_filings": 106,
-  "filings_total": 578,
+  "spac_filings": 108,
+  "filings_total": 581,
   "recent": [
+    {
+      "name": "RXO, Inc.",
+      "tickers": [
+        "RXO"
+      ],
+      "form": "DEFM14A",
+      "form_label": "Merger proxies (DEFM14A)",
+      "file_date": "2026-12-10",
+      "url": "https://www.sec.gov/Archives/edgar/data/1929561/000114036126047703/"
+    },
     {
       "name": "Silence Therapeutics plc",
       "tickers": [
@@ -302,16 +312,6 @@
       "form_label": "Merger proxies (DEFM14A)",
       "file_date": "2026-11-16",
       "url": "https://www.sec.gov/Archives/edgar/data/1361113/000121390026120640/"
-    },
-    {
-      "name": "DESTINATION XL GROUP, INC.",
-      "tickers": [
-        "DXLG"
-      ],
-      "form": "DEFM14A",
-      "form_label": "Merger proxies (DEFM14A)",
-      "file_date": "2026-11-16",
-      "url": "https://www.sec.gov/Archives/edgar/data/813298/000119312526463667/"
     }
   ],
   "sponsors": [
